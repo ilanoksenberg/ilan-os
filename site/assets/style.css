@@ -144,7 +144,8 @@ html[lang="he"] .hero h1 { letter-spacing: -0.01em; line-height: 1.12; }
 .panel h3 { font-size: 17px; font-weight: 600; }
 .panel p { font-size: 15px; color: var(--muted); line-height: 1.55; }
 .grid2, .grid3, .grid4 { display: grid; gap: 14px; margin-top: 22px; }
-.section-sm .grid3, .section-sm.grid2 { margin-top: 0; }
+.section-sm .grid3 { margin-top: 0; }
+.section-sm.grid2 { margin-top: 16px; }
 .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -222,6 +223,8 @@ html[lang="he"] .timeline .when { font-family: var(--font); }
 .arch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .arch div { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
 .arch p { font-size: 14px; line-height: 1.5; }
+.arch .tags { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.arch .tags li { font-size: 13px; line-height: 1.35; padding: 4px 9px; border-radius: 8px; background: #17171B; border: 1px solid var(--line); color: var(--text); }
 @media (max-width: 1000px) { .arch { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .arch { grid-template-columns: 1fr; } }
 .p-cta { margin-top: 44px; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 28px; }

@@ -282,7 +282,7 @@ ${nav(L, rel, base + alt, false)}
     <div class="grid3">${c.feats.map(([h, d]) => `<div class="panel"><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   </section>
   ${c.arch.length ? `<section class="section-sm"><h2 class="eyebrow">${L.labels.built}</h2>
-    <div class="arch">${c.arch.map(([h, d]) => `<div><span class="eyebrow">${esc(h)}</span><p dir="${L.dir}">${esc(d)}</p></div>`).join('')}</div></section>` : ''}
+    <div class="arch">${c.arch.map(([h, d]) => `<div><span class="eyebrow">${esc(h)}</span><ul class="tags" dir="${L.dir}">${d.split(' · ').map((x) => `<li><bdi>${esc(x)}</bdi></li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
   ${c.biz ? `<section class="grid2 section-sm">
     <div class="panel"><h2 class="eyebrow">${bizLabel}</h2><p>${esc(c.biz)}</p></div>
     <div class="panel"><h2 class="eyebrow">${L.labels.eng}</h2><p>${esc(c.eng)}</p></div>
