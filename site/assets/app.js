@@ -1,0 +1,75 @@
+// Small progressive enhancements: mobile menu, expandable cards, "More projects" and the contact form.
+// Without JavaScript the cards show their summaries and the rest of the site still works.
+(function () {
+  // Mobile menu
+  var menuBtn = document.querySelector('.menu-btn');
+  var links = document.getElementById('nav-links');
+  if (menuBtn && links) {
+    menuBtn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  // Expandable product cards: one open at a time, spans the full row.
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function setOpen(card, open) {
+    var head = card.querySelector('.card-head');
+    var body = card.querySelector('.card-body');
+    card.classList.toggle('open', open);
+    head.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+  }
+  cards.forEach(function (card) {
+    card.querySelector('.card-head').addEventListener('click', function () {
+      var willOpen = !card.classList.contains('open');
+      cards.forEach(function (c) { if (c !== card) setOpen(c, false); });
+      setOpen(card, willOpen);
+      if (willOpen) {
+        var top = card.getBoundingClientRect().top;
+        if (top < 70 || top > window.innerHeight * 0.6) card.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    });
+  });
+  if (cards[0] && window.matchMedia('(min-width: 641px)').matches) setOpen(cards[0], true);
+
+  // More projects
+  var moreBtn = document.getElementById('more-btn');
+  var grid = document.querySelector('.cards');
+  if (moreBtn && grid) {
+    moreBtn.addEventListener('click', function () {
+      var show = grid.getAttribute('data-more') === 'closed';
+      grid.setAttribute('data-more', show ? 'open' : 'closed');
+      moreBtn.textContent = show ? moreBtn.dataset.fewer : moreBtn.dataset.more;
+      moreBtn.setAttribute('aria-expanded', String(show));
+    });
+  }
+
+  // Contact form: posts to a form endpoint when one is configured, else opens WhatsApp with the message.
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new FormData(form);
+      var name = (data.get('name') || '').toString().trim();
+      var msg = (data.get('message') || '').toString().trim();
+      if (!name || !msg) { status.textContent = form.dataset.required; return; }
+      var endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        var text = name + ' · ' + (data.get('topic') || '') + (data.get('email') ? ' · ' + data.get('email') : '') + '\n\n' + msg;
+        window.open(form.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); form.reset(); form.classList.add('sent'); status.textContent = form.dataset.sent; })
+        .catch(function () { status.textContent = form.dataset.error; })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+})();
