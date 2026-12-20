@@ -1,6 +1,6 @@
 // Static site generator: node site/build.mjs  →  site/dist/
 // No dependencies. English at /, Hebrew at /he/, one page per project.
-import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, t, projects } from './content.mjs';
@@ -28,6 +28,36 @@ const icon = {
 const homePath = (lang) => (lang === 'en' ? '' : 'he/');
 const projPath = (lang, id) => `${homePath(lang)}projects/${id}/`;
 const up = (rel) => '../'.repeat(rel.split('/').filter(Boolean).length); // rel is a directory path
+
+// --- screenshots: drop images into site/shots/<project-id>/ (sorted by file name) ---
+const SHOTS = join(ROOT, 'shots');
+function imgSize(file) {
+  const b = readFileSync(file);
+  if (b.toString('ascii', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const k = b.toString('ascii', 12, 16);
+    if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (k === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+    return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  }
+  for (let i = 2; i < b.length - 9;) { // JPEG: walk segments to a SOF marker
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return [1440, 900];
+}
+const shotsOf = (id) => {
+  const dir = join(SHOTS, id);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort().map((f) => {
+    const [w, h] = imgSize(join(dir, f));
+    return { src: `shots/${id}/${f}`, w, h, phone: w < h, name: f.replace(/^\d+[-_]?/, '').replace(/\.\w+$/, '').replace(/[-_]+/g, ' ') };
+  });
+};
+const shotAlt = (L, p, s) => `${p[L.lang].name} — ${(p.shotCaptions && p.shotCaptions[s.src.split('/').pop()]?.[L.lang]) || s.name}`;
+const shotImg = (L, p, s, base, lazy = true) => `<img src="${base}${s.src}" width="${s.w}" height="${s.h}" alt="${esc(shotAlt(L, p, s))}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 
 const linkLabel = (L, key) => ({ visitSite: L.visitSite, openApp: L.openApp }[key] || key);
 
@@ -83,7 +113,7 @@ function nav(L, rel, altHref, onHome) {
 function footer(L) {
   return `<footer class="footer"><div class="wrap footer-in">
   <span>© ${new Date().getFullYear()} ${esc(site.name[L.lang])} · ${L.footer}</span>
-  <span class="footer-links"><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn</a><a href="${site.github}" rel="noopener" target="_blank">GitHub</a><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></span>
+  <span class="footer-links"><a href="${site.baseUrl}${cvPath(L.lang)}">${L.lang === 'he' ? 'קורות חיים' : 'CV'}</a><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn</a><a href="${site.github}" rel="noopener" target="_blank">GitHub</a><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></span>
 </div></footer>`;
 }
 
@@ -110,6 +140,7 @@ function card(L, p, rel) {
       <div><h4 class="eyebrow">${L.labels.problem}</h4><p>${esc(c.problem)}</p></div>
       <div class="span2"><h4 class="eyebrow">${L.labels.does}</h4><ul class="arrows">${c.feats.map(([ft]) => `<li>${esc(ft)}</li>`).join('')}</ul></div>
     </div>
+    ${(() => { const sh = shotsOf(p.id); return sh.length ? `<a class="card-shots" href="${page}#shots">${sh.slice(0, 3).map((x) => `<span class="shot${x.phone ? ' is-phone' : ''}">${shotImg(L, p, x, up(rel))}</span>`).join('')}</a>` : ''; })()}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${factLabel(L, k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${L.labels.stack}</dt><dd dir="ltr">${esc(p.stack)}</dd></div></dl>
     <div class="btn-row"><a class="btn btn-light" href="${page}">${p.kind === 'Stealth' ? L.earlyAccess : L.productPage} ${icon.arrow}</a>${links}</div>
   </div>
@@ -134,7 +165,7 @@ ${nav(L, rel, altHref, true)}
     <h1>${L.h1a} <span class="accent">${L.h1b}</span></h1>
     <div class="hero-side">
       <p class="lead">${L.lead}</p>
-      <div class="btn-row"><a class="btn btn-light" href="#contact">${L.ctaPrimary}</a><a class="btn btn-wa" href="${site.whatsapp}" target="_blank" rel="noopener">${icon.whatsapp}${L.ctaWhatsapp}</a></div>
+      <div class="btn-row"><a class="btn btn-light" href="#contact">${L.ctaPrimary}</a><a class="btn btn-wa" href="${site.whatsapp}" target="_blank" rel="noopener">${icon.whatsapp}${L.ctaWhatsapp}</a><a class="btn btn-ghost" href="${cvPath(lang).replace(rel, '')}">${lang === 'he' ? 'קורות חיים' : 'CV'}</a></div>
     </div>
   </div>
 </section>
@@ -159,7 +190,7 @@ ${nav(L, rel, altHref, true)}
 
 <section class="wrap section" aria-labelledby="stack-t">
   <h2 class="h2" id="stack-t">${L.stackTitle}</h2>
-  <div class="stack-grid">${L.stack.map(([h, d]) => `<div class="stack-item"><h3 class="eyebrow">${h}</h3><p dir="auto">${d}</p></div>`).join('')}</div>
+  <div class="stack-grid">${L.stack.map(([h, d]) => `<div class="stack-item"><h3 class="eyebrow">${h}</h3><p dir="${L.dir}">${d}</p></div>`).join('')}</div>
 </section>
 
 <section class="wrap section" aria-labelledby="ai-t">
@@ -235,6 +266,7 @@ ${nav(L, rel, base + alt, false)}
     <div class="btn-row">${links}${talk}</div>
   </header>
   ${stealth ? `<div class="stealth-band"><span>${L.stealthNote}</span></div>` : ''}
+  ${(() => { const sh = shotsOf(p.id); return sh.length ? `<section class="gallery" id="shots" aria-label="${L.lang === 'he' ? 'צילומי מסך' : 'Screenshots'}">${sh.map((x, i) => `<a class="shot${x.phone ? ' is-phone' : ''}" href="${base}${x.src}" target="_blank" rel="noopener">${shotImg(L, p, x, base, i > 0)}</a>`).join('')}</section>` : ''; })()}
   <section class="cols3">
     <div><h2 class="eyebrow">${L.labels.problem}</h2><p>${esc(c.problem)}</p></div>
     <div><h2 class="eyebrow">${stealth ? L.labels.building : L.labels.product}</h2><p>${esc(c.product)}</p></div>
@@ -261,17 +293,64 @@ ${footer(L)}
   write(rel + 'index.html', html);
 }
 
+
+// --- CV: a one-page, printable résumé per language (cv/ and he/cv/), plus a PDF in assets/ ---
+const cvPath = (lang) => `${homePath(lang)}cv/`;
+const cvPdf = (lang) => `assets/ilan-oksenberg-cv-${lang}.pdf`;
+function cvPage(lang) {
+  const L = t[lang];
+  const he = lang === 'he';
+  const rel = cvPath(lang);
+  const base = up(rel);
+  const k = he
+    ? { summary: 'תקציר', exp: 'ניסיון', products: 'מוצרים נבחרים', stack: 'טכנולוגיות', contact: 'יצירת קשר', print: 'הדפסה', pdf: 'הורדת PDF', back: 'לאתר', title: 'קורות חיים' }
+    : { summary: 'Summary', exp: 'Experience', products: 'Selected products', stack: 'Skills', contact: 'Contact', print: 'Print', pdf: 'Download PDF', back: 'Back to site', title: 'CV' };
+  const picks = projects.filter((p) => !p.more && p.kind !== 'Stealth' && p.kind !== 'Employer');
+  const html = `${head(L, { title: `${k.title} — ${site.name[lang]}`, description: L.description, rel, alt: cvPath(L.other), canonical: rel })}
+<body class="cv-body">
+<div class="cv-tools wrap"><a class="back" href="${base}${homePath(lang)}">${he ? '→' : '←'} ${k.back}</a><span class="btn-row"><a class="btn btn-ghost btn-sm" href="${base}${cvPath(L.other)}" hreflang="${L.other}">${L.otherLabel}</a><a class="btn btn-ghost btn-sm" href="${base}${cvPdf(lang)}" download>${k.pdf}</a><button class="btn btn-light btn-sm" type="button" onclick="window.print()">${k.print}</button></span></div>
+<main id="main" class="cv">
+  <header class="cv-head">
+    <div><h1>${esc(site.name[lang])}</h1><p class="cv-role">${L.eyebrow}</p></div>
+    <ul class="cv-contact">
+      <li dir="ltr">${site.phoneDisplay}</li>
+      <li dir="ltr"><a href="${site.linkedin}">linkedin.com/in/ilanoksenberg</a></li>
+      <li dir="ltr"><a href="${site.github}">github.com/ilanoksenberg</a></li>
+      <li dir="ltr"><a href="${site.baseUrl}${homePath(lang)}">${site.baseUrl.replace('https://', '')}${homePath(lang)}</a></li>
+    </ul>
+  </header>
+  <section><h2>${k.summary}</h2><p>${L.lead}</p></section>
+  <section><h2>${k.exp}</h2>
+    ${L.exp.map(([when, role, org, d]) => `<div class="cv-item"><div class="cv-row"><strong>${role} · ${org}</strong><span class="cv-when">${when}</span></div>${d ? `<p>${d}</p>` : ''}</div>`).join('')}
+  </section>
+  <section><h2>${k.products}</h2>
+    <div class="cv-grid">${picks.map((p) => `<div class="cv-item"><div class="cv-row"><strong>${esc(p[lang].name)}</strong><span class="cv-when">${L.kinds[p.kind]}</span></div><p>${esc(p[lang].card)}</p></div>`).join('')}</div>
+  </section>
+  <section><h2>${k.stack}</h2>
+    <dl class="cv-skills">${L.stack.map(([h, d]) => `<div><dt>${h}</dt><dd dir="${L.dir}">${d}</dd></div>`).join('')}</dl>
+  </section>
+</main>
+</body>
+</html>`;
+  write(rel + 'index.html', html);
+}
+
 for (const lang of ['en', 'he']) {
   home(lang);
+  cvPage(lang);
   for (const p of projects) projectPage(lang, p);
 }
 
 // assets
 mkdirSync(join(DIST, 'assets'), { recursive: true });
 for (const f of readdirSync(join(ROOT, 'assets'))) copyFileSync(join(ROOT, 'assets', f), join(DIST, 'assets', f));
+if (existsSync(SHOTS)) for (const id of readdirSync(SHOTS)) {
+  const d = join(SHOTS, id); mkdirSync(join(DIST, 'shots', id), { recursive: true });
+  for (const f of readdirSync(d)) if (/\.(png|jpe?g|webp)$/i.test(f)) copyFileSync(join(d, f), join(DIST, 'shots', id, f));
+}
 write('.nojekyll', '');
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}sitemap.xml\n`);
-const urls = ['en', 'he'].flatMap((l) => [homePath(l), ...projects.map((p) => projPath(l, p.id))]);
+const urls = ['en', 'he'].flatMap((l) => [homePath(l), cvPath(l), ...projects.map((p) => projPath(l, p.id))]);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.baseUrl}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found</title><link rel="stylesheet" href="${site.baseUrl}assets/style.css"></head><body><main class="wrap section"><h1>Page not found</h1><p><a class="btn btn-light" href="${site.baseUrl}">Home</a></p></main></body></html>`);
 console.log(`Built ${urls.length} pages into ${DIST}`);
