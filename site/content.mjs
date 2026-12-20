@@ -327,9 +327,12 @@ export const projects = [
   {
     id: 'tsomet', kind: 'Venture', url: 'iOS · Android · web', urlHe: 'iOS · אנדרואיד · ווב',
     shotCaptions: {
-      '01-companion.webp': { en: 'Choose a companion to consult', he: 'בחירת חבר להתייעצות' },
-      '02-reader.webp': { en: 'The comic reader — thoughts and speech', he: 'קורא הקומיקס — מחשבות ודיבור' },
-      '03-reader-shed.webp': { en: 'A scene with the crew in the shed', he: 'סצנה עם החבורה במחסן' },
+      '01-library.webp': { en: 'Library — pick up where you left off, chapter by chapter', he: 'ספרייה — ממשיכים מאיפה שעצרתם, פרק אחרי פרק' },
+      '02-reader.webp': { en: 'The comic reader, narrated panel by panel', he: 'קורא הקומיקס, עם הקראה פאנל אחרי פאנל' },
+      '03-choice.webp': { en: 'A decision moment — with advice from a chosen friend', he: 'רגע של החלטה — עם עצה מהחבר שנבחר' },
+      '04-chapter-end.webp': { en: 'Chapter end — the choice made and the powers gained', he: 'סוף פרק — הבחירה שנעשתה והכוחות שנאספו' },
+      '05-parents.webp': { en: 'Parents area — progress and what to talk about at home', he: 'אזור הורים — התקדמות ומה להגיד בבית' },
+      '06-friend.webp': { en: 'Choosing a friend to consult', he: 'בחירת חבר להתייעצות' },
     },
     links: [],
     stack: 'Expo · Cloudflare Workers · D1 · R2 · Firebase Auth',
