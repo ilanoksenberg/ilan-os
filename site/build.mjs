@@ -217,6 +217,7 @@ ${nav(L, rel, altHref, true)}
       </div>
     </div>
     <form class="form" id="contact-form" data-endpoint="${esc(site.formEndpoint)}" data-wa="${site.whatsapp}" data-sent="${esc(f.sent)}" data-error="${esc(f.error)}" data-required="${esc(f.required)}" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <div class="row2">
         <label>${f.name}<input name="name" type="text" autocomplete="name" placeholder="${f.namePh}" required></label>
         <label>${f.email}<input name="email" type="email" autocomplete="email" placeholder="${f.emailPh}" dir="ltr"></label>

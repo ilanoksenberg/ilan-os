@@ -8,9 +8,10 @@ export const site = {
   whatsapp: 'https://wa.me/972545836144',
   linkedin: 'https://linkedin.com/in/ilanoksenberg',
   github: 'https://github.com/ilanoksenberg',
-  // Paste a Formspree (or similar) form endpoint here to receive the contact form by email.
-  // Left empty, the form opens WhatsApp with the message filled in.
-  formEndpoint: '',
+  // Contact form → email via FormSubmit's AJAX endpoint (any endpoint that accepts a form POST and
+  // answers JSON works). After activation, FormSubmit gives a random alias: put it in place of the
+  // address to keep the address out of the page. Left empty, the form opens WhatsApp instead.
+  formEndpoint: 'https://formsubmit.co/ajax/ilanoksenberg@gmail.com',
 };
 
 export const t = {

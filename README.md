@@ -19,8 +19,7 @@ python3 -m http.server 8000 --directory site/dist
 
 ## Contact form
 
-With `formEndpoint` empty in `site/content.mjs`, the form opens WhatsApp with the message filled in.
-To receive it by email instead, create a form at a service such as Formspree and paste its endpoint URL there.
+The form posts to `formEndpoint` in `site/content.mjs` (FormSubmit's AJAX endpoint), which emails each message. The first message triggers a one-time activation email from FormSubmit; click its link. FormSubmit then offers a random alias for the address: put it in the endpoint (`https://formsubmit.co/ajax/<alias>`) so the address isn't in the page. A hidden honeypot field drops most bots. With `formEndpoint` empty, the form opens WhatsApp with the message filled in instead.
 
 ## Screenshots
 

@@ -64,10 +64,15 @@
         window.open(form.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
         return;
       }
+      if (data.get('_honey')) return; // bots fill the hidden field
+      data.append('_subject', 'Portfolio — ' + (data.get('topic') || '') + ' — ' + name);
+      data.append('_template', 'table');
+      if (data.get('email')) data.append('_replyto', data.get('email'));
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); form.reset(); form.classList.add('sent'); status.textContent = form.dataset.sent; })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json().catch(function () { return {}; }); })
+        .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'rejected'); form.reset(); form.classList.add('sent'); status.textContent = form.dataset.sent; })
         .catch(function () { status.textContent = form.dataset.error; })
         .then(function () { btn.disabled = false; });
     });
