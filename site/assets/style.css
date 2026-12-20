@@ -287,3 +287,4 @@ html[lang="he"] .cv h2 { letter-spacing: 0; font-family: var(--font); font-weigh
 .gallery.phones .shot { max-width: none; border-radius: 22px; }
 @media (max-width: 560px) { .card-shots.phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card-shots.phones .shot:nth-child(n+3) { display: none; } .gallery.phones { grid-template-columns: 1fr 1fr; gap: 12px; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.gallery:not(.phones) .shot.is-phone { max-width: 260px; width: 100%; justify-self: center; border-radius: 22px; }

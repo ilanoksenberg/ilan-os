@@ -157,6 +157,12 @@ export const t = {
 export const projects = [
   {
     id: 'bodek', kind: 'Venture', url: 'bodek-agent.com',
+    shotCaptions: {
+      '01-dashboard.webp': { en: 'Inspections dashboard — every job, its status and sync', he: 'לוח הבדיקות — כל עבודה, הסטטוס והסנכרון שלה' },
+      '02-inspection-form.webp': { en: 'Inspection form — a failed item with the inspector’s note', he: 'טופס בדיקה — סעיף לא תקין עם הערת הבודק' },
+      '03-ai-assistant.webp': { en: 'AI assistant beside the form, answering in Hebrew', he: 'עוזר AI ליד הטופס, עונה בעברית' },
+      '04-dashboard-mobile.webp': { en: 'The dashboard on a phone, in the field', he: 'לוח הבדיקות בטלפון, בשטח' },
+    },
     links: [['visitSite', 'https://bodek-agent.com'], ['openApp', 'https://app.bodek-agent.com']],
     stack: 'Angular PWA · NestJS · GraphQL · MongoDB · Cloud Run · Gemini',
     en: {
@@ -186,6 +192,13 @@ export const projects = [
   },
   {
     id: 'yai', kind: 'Venture', url: 'yai-academy.com',
+    shotCaptions: {
+      '01-dashboard.webp': { en: 'Readiness dashboard — score, accuracy and streak', he: 'לוח מוכנות — ציון, דיוק ורצף' },
+      '02-exam-simulator.webp': { en: 'Exam simulator with a timer', he: 'סימולטור בחינה עם טיימר' },
+      '03-learning-subjects.webp': { en: 'Subjects with progress per topic', he: 'נושאי לימוד עם התקדמות לכל נושא' },
+      '04-calculator.webp': { en: 'Cable sizing calculator', he: 'מחשבון שטח חתך מוליכים' },
+      '05-subject-mobile.webp': { en: 'A subject’s learning path on a phone', he: 'מסלול הלימוד של נושא בטלפון' },
+    },
     links: [['visitSite', 'https://yai-academy.com'], ['openApp', 'https://training.yai-academy.com']],
     stack: 'Nx · Angular · NestJS · MongoDB · Cloud Run · Gemini',
     en: {
@@ -279,6 +292,12 @@ export const projects = [
   },
   {
     id: 'pod', kind: 'Venture', url: 'in progress', urlHe: 'בפיתוח',
+    shotCaptions: {
+      '01-script-editor.webp': { en: 'Script editor — dialogue between the cast, with checkpoint questions', he: 'עורך התסריט — דיאלוג בין הדמויות, עם שאלות עצירה' },
+      '02-studio.webp': { en: 'Pod Studio — episodes moving through the pipeline', he: 'Pod Studio — פרקים בשלבי ההפקה' },
+      '03-outline.webp': { en: 'Outline editor — topics and sub-topics', he: 'עורך המבנה — נושאים ותתי-נושאים' },
+      '04-player-mobile.webp': { en: 'The learner’s player on a phone', he: 'נגן הלומד בטלפון' },
+    },
     links: [],
     stack: 'Angular · NestJS GraphQL · MongoDB · Cloud Run · Gemini TTS',
     en: {
@@ -308,6 +327,11 @@ export const projects = [
   },
   {
     id: 'tsomet', kind: 'Venture', url: 'iOS · Android · web', urlHe: 'iOS · אנדרואיד · ווב',
+    shotCaptions: {
+      '01-companion.webp': { en: 'Choose a companion to consult', he: 'בחירת חבר להתייעצות' },
+      '02-reader.webp': { en: 'The comic reader — thoughts and speech', he: 'קורא הקומיקס — מחשבות ודיבור' },
+      '03-reader-shed.webp': { en: 'A scene with the crew in the shed', he: 'סצנה עם החבורה במחסן' },
+    },
     links: [],
     stack: 'Expo · Cloudflare Workers · D1 · R2 · Firebase Auth',
     en: {
