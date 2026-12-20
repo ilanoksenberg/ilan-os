@@ -113,7 +113,7 @@ function nav(L, rel, altHref, onHome) {
 function footer(L) {
   return `<footer class="footer"><div class="wrap footer-in">
   <span>© ${new Date().getFullYear()} ${esc(site.name[L.lang])} · ${L.footer}</span>
-  <span class="footer-links"><a href="${site.baseUrl}${cvPath(L.lang)}">${L.lang === 'he' ? 'קורות חיים' : 'CV'}</a><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn</a><a href="${site.github}" rel="noopener" target="_blank">GitHub</a><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></span>
+  <span class="footer-links"><a href="${site.baseUrl}${cvPath(L.lang)}">${L.lang === 'he' ? 'קורות חיים' : 'CV'}</a><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn</a><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></span>
 </div></footer>`;
 }
 
@@ -201,7 +201,7 @@ ${nav(L, rel, altHref, true)}
 
 <section class="wrap section" id="experience" aria-labelledby="exp-t">
   <h2 class="h2" id="exp-t">${L.expTitle}</h2>
-  <ol class="timeline">${L.exp.map(([when, role, org, d]) => `<li><span class="when mono">${when}</span><div><h3>${role}</h3><p class="org">${org}</p>${d ? `<p>${d}</p>` : ''}</div></li>`).join('')}</ol>
+  <ol class="timeline">${L.exp.map(([when, role, org, d]) => `<li><span class="when mono">${when}</span><div><h3>${role}</h3>${org ? `<p class="org">${org}</p>` : ''}${d ? `<p>${d}</p>` : ''}</div></li>`).join('')}</ol>
 </section>
 
 <section class="wrap section" id="contact" aria-labelledby="contact-t">
@@ -236,7 +236,7 @@ ${nav(L, rel, altHref, true)}
 </section>
 </main>
 ${footer(L)}
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.he, jobTitle: 'Senior Full-Stack Engineer and product builder', url: site.baseUrl, sameAs: [site.linkedin, site.github] })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.he, jobTitle: 'Senior Full-Stack Engineer and product builder', url: site.baseUrl, sameAs: [site.linkedin] })}</script>
 </body>
 </html>`;
   write(rel + 'index.html', html);
@@ -316,13 +316,12 @@ function cvPage(lang) {
     <ul class="cv-contact">
       <li dir="ltr">${site.phoneDisplay}</li>
       <li dir="ltr"><a href="${site.linkedin}">linkedin.com/in/ilanoksenberg</a></li>
-      <li dir="ltr"><a href="${site.github}">github.com/ilanoksenberg</a></li>
       <li dir="ltr"><a href="${site.baseUrl}${homePath(lang)}">${site.baseUrl.replace('https://', '')}${homePath(lang)}</a></li>
     </ul>
   </header>
   <section><h2>${k.summary}</h2><p>${L.lead}</p></section>
   <section><h2>${k.exp}</h2>
-    ${L.exp.map(([when, role, org, d]) => `<div class="cv-item"><div class="cv-row"><strong>${role} · ${org}</strong><span class="cv-when">${when}</span></div>${d ? `<p>${d}</p>` : ''}</div>`).join('')}
+    ${L.exp.map(([when, role, org, d]) => `<div class="cv-item"><div class="cv-row"><strong>${role}${org ? ` · ${org}` : ''}</strong><span class="cv-when">${when}</span></div>${d ? `<p>${d}</p>` : ''}</div>`).join('')}
   </section>
   <section><h2>${k.products}</h2>
     <div class="cv-grid">${picks.map((p) => `<div class="cv-item"><div class="cv-row"><strong>${esc(p[lang].name)}</strong><span class="cv-when">${L.kinds[p.kind]}</span></div><p>${esc(p[lang].card)}</p></div>`).join('')}</div>

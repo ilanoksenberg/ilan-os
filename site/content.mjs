@@ -7,7 +7,6 @@ export const site = {
   phoneDisplay: '+972 54-583-6144',
   whatsapp: 'https://wa.me/972545836144',
   linkedin: 'https://linkedin.com/in/ilanoksenberg',
-  github: 'https://github.com/ilanoksenberg',
   // Contact form → email via FormSubmit's AJAX endpoint (any endpoint that accepts a form POST and
   // answers JSON works). After activation, FormSubmit gives a random alias: put it in place of the
   // address to keep the address out of the page. Left empty, the form opens WhatsApp instead.
@@ -70,11 +69,11 @@ export const t = {
     ],
     expTitle: 'Experience',
     exp: [
-      ['2021 — now', 'Senior Full-Stack Engineer, frontend lead', 'ZoomInfo', 'Micro-frontends with Nx, a client-side caching layer, NestJS microservices on Pub/Sub, an AI-assisted filter builder, Figma-to-code with MCP.'],
+      ['2021 — 2026', 'Senior Full-Stack Engineer, frontend lead', 'ZoomInfo', 'Micro-frontends with Nx, a client-side caching layer, NestJS microservices on Pub/Sub, an AI-assisted filter builder, Figma-to-code with MCP.'],
       ['2023 — now', 'Founder and full-stack builder', 'Independent products', 'Bodek, YAI Academy, PodAcademy, Tsomet T — and co-building PICO and SWA with founders.'],
       ['2020 — 2021', 'Full-stack developer', 'Freelance', 'Real-time self-checkout for supermarkets (Nibit), with Angular and NestJS.'],
       ['2016 — 2020', 'Front-end group manager, senior front-end developer', 'UI — Human Factors', 'Led and mentored a front-end department while staying hands-on; delivered complex customer applications.'],
-      ['2015', 'B.Sc. Software Engineering', 'Shenkar College', ''],
+      ['2015', 'B.Sc. Software Engineering', '', ''],
     ],
     contactTitle: 'Have a product in mind? Let’s build it.',
     contactLead: 'A new venture, a product that needs a tech partner, or a team that needs a senior engineer — tell me about it.',
@@ -138,11 +137,11 @@ export const t = {
     ],
     expTitle: 'ניסיון',
     exp: [
-      ['2021 — היום', 'מפתח Full-Stack בכיר ומוביל פרונטאנד', 'ZoomInfo', 'מעבר למיקרו-פרונטאנד עם Nx, שכבת מטמון בצד הלקוח, מיקרו-שירותים ב-NestJS על Pub/Sub, בונה פילטרים בעזרת AI, וסנכרון Figma לקוד עם MCP.'],
+      ['2021 — 2026', 'מפתח Full-Stack בכיר ומוביל פרונטאנד', 'ZoomInfo', 'מעבר למיקרו-פרונטאנד עם Nx, שכבת מטמון בצד הלקוח, מיקרו-שירותים ב-NestJS על Pub/Sub, בונה פילטרים בעזרת AI, וסנכרון Figma לקוד עם MCP.'],
       ['2023 — היום', 'יזם ובונה מוצרים מקצה לקצה', 'מוצרים עצמאיים', 'בודק, YAI Academy, פודקאדמיה, צומת T — ובנייה משותפת של PICO ו-SWA עם יזמים.'],
       ['2020 — 2021', 'מפתח Full-Stack', 'פרילנס', 'עמדות קופה בשירות עצמי בזמן אמת לסופרמרקטים (ניביט), עם Angular ו-NestJS.'],
       ['2016 — 2020', 'ראש קבוצת פרונטאנד, מפתח פרונטאנד בכיר', 'UI — Human Factors', 'הובלה והנחיה של מחלקת פרונטאנד תוך עבודה מעשית בקוד; פיתוח אפליקציות מורכבות ללקוחות.'],
-      ['2015', 'B.Sc. הנדסת תוכנה', 'מכללת שנקר', ''],
+      ['2015', 'B.Sc. הנדסת תוכנה', '', ''],
     ],
     contactTitle: 'יש לך מוצר בראש? בוא נבנה אותו.',
     contactLead: 'מיזם חדש, מוצר שצריך שותף טכנולוגי, או צוות שצריך מהנדס בכיר — ספרו לי.',
@@ -456,7 +455,7 @@ export const projects = [
       arch: [['Frontend', 'Angular Signals · NgRx · RxJS'], ['Monorepo', 'Nx · micro-frontends'], ['Cache', 'IndexedDB · Dexie'], ['Backend', 'NestJS · Pub/Sub · Cloud Functions'], ['Quality', 'Playwright · Jest']],
       bizLabel: 'outcome', biz: 'Teams ship independently, the app loads faster, and design and code stay in sync.',
       eng: 'Architecture that lets many teams ship independently, with performance treated as a feature.',
-      facts: [['role', 'Senior full-stack, frontend lead'], ['status', 'Since 2021'], ['stack', 'Angular Signals, NgRx, RxJS · Nx · NestJS · GCP · Playwright, Jest']],
+      facts: [['role', 'Senior full-stack, frontend lead'], ['status', '2021 — 2026'], ['stack', 'Angular Signals, NgRx, RxJS · Nx · NestJS · GCP · Playwright, Jest']],
     },
     he: {
       name: 'ZoomInfo', tagline: 'מפתח Full-Stack בכיר ומוביל פרונטאנד במוצרי SaaS גדולים שמשרתים לקוחות.',
@@ -468,7 +467,7 @@ export const projects = [
       arch: [['פרונטאנד', 'Angular Signals · NgRx · RxJS'], ['מונוריפו', 'Nx · מיקרו-פרונטאנד'], ['מטמון', 'IndexedDB · Dexie'], ['בקאנד', 'NestJS · Pub/Sub · Cloud Functions'], ['איכות', 'Playwright · Jest']],
       bizLabel: 'outcome', biz: 'צוותים משחררים באופן עצמאי, האפליקציה נטענת מהר יותר, ועיצוב וקוד נשארים מסונכרנים.',
       eng: 'ארכיטקטורה שמאפשרת לצוותים רבים לשחרר באופן עצמאי, כשביצועים הם חלק מהמוצר.',
-      facts: [['role', 'Full-Stack בכיר, מוביל פרונטאנד'], ['status', 'מאז 2021'], ['stack', 'Angular Signals, NgRx, RxJS · Nx · NestJS · GCP · Playwright, Jest']],
+      facts: [['role', 'Full-Stack בכיר, מוביל פרונטאנד'], ['status', '2021 — 2026'], ['stack', 'Angular Signals, NgRx, RxJS · Nx · NestJS · GCP · Playwright, Jest']],
     },
   },
   {
