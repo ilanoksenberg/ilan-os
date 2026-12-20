@@ -140,7 +140,7 @@ function card(L, p, rel) {
       <div><h4 class="eyebrow">${L.labels.problem}</h4><p>${esc(c.problem)}</p></div>
       <div class="span2"><h4 class="eyebrow">${L.labels.does}</h4><ul class="arrows">${c.feats.map(([ft]) => `<li>${esc(ft)}</li>`).join('')}</ul></div>
     </div>
-    ${(() => { const sh = shotsOf(p.id); return sh.length ? `<a class="card-shots" href="${page}#shots">${sh.slice(0, 3).map((x) => `<span class="shot${x.phone ? ' is-phone' : ''}">${shotImg(L, p, x, up(rel))}</span>`).join('')}</a>` : ''; })()}
+    ${(() => { const sh = shotsOf(p.id); const ph = sh.every((x) => x.phone); return sh.length ? `<a class="card-shots${ph ? ' phones' : ''}" href="${page}#shots">${sh.slice(0, ph ? 4 : 3).map((x) => `<span class="shot${x.phone ? ' is-phone' : ''}">${shotImg(L, p, x, up(rel))}</span>`).join('')}</a>` : ''; })()}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${factLabel(L, k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${L.labels.stack}</dt><dd dir="ltr">${esc(p.stack)}</dd></div></dl>
     <div class="btn-row"><a class="btn btn-light" href="${page}">${p.kind === 'Stealth' ? L.earlyAccess : L.productPage} ${icon.arrow}</a>${links}</div>
   </div>
@@ -266,7 +266,7 @@ ${nav(L, rel, base + alt, false)}
     <div class="btn-row">${links}${talk}</div>
   </header>
   ${stealth ? `<div class="stealth-band"><span>${L.stealthNote}</span></div>` : ''}
-  ${(() => { const sh = shotsOf(p.id); return sh.length ? `<section class="gallery" id="shots" aria-label="${L.lang === 'he' ? 'צילומי מסך' : 'Screenshots'}">${sh.map((x, i) => `<a class="shot${x.phone ? ' is-phone' : ''}" href="${base}${x.src}" target="_blank" rel="noopener">${shotImg(L, p, x, base, i > 0)}</a>`).join('')}</section>` : ''; })()}
+  ${(() => { const sh = shotsOf(p.id); return sh.length ? `<section class="gallery${sh.every((x) => x.phone) ? ' phones' : ''}" id="shots" aria-label="${L.lang === 'he' ? 'צילומי מסך' : 'Screenshots'}">${sh.map((x, i) => `<a class="shot${x.phone ? ' is-phone' : ''}" href="${base}${x.src}" target="_blank" rel="noopener">${shotImg(L, p, x, base, i > 0)}</a>`).join('')}</section>` : ''; })()}
   <section class="cols3">
     <div><h2 class="eyebrow">${L.labels.problem}</h2><p>${esc(c.problem)}</p></div>
     <div><h2 class="eyebrow">${stealth ? L.labels.building : L.labels.product}</h2><p>${esc(c.product)}</p></div>

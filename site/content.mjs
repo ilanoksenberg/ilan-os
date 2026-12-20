@@ -214,6 +214,12 @@ export const projects = [
   },
   {
     id: 'pico', kind: 'Venture', url: 'pico-ai-app.com',
+    shotCaptions: {
+      '01-home.webp': { en: 'Home — every parcel and its status', he: 'בית — כל החבילות והסטטוס שלהן' },
+      '02-parcel.webp': { en: 'Parcel — pickup point, code and hours', he: 'חבילה — נקודת איסוף, קוד ושעות' },
+      '03-groups.webp': { en: 'Groups — family and friends collect for each other', he: 'קבוצות — משפחה וחברים אוספים זה לזה' },
+      '04-requests.webp': { en: 'Pickup requests', he: 'בקשות איסוף' },
+    },
     links: [['visitSite', 'https://www.pico-ai-app.com']],
     stack: 'React Native · Expo · NestJS · Pub/Sub · Vertex AI',
     en: {
