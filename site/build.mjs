@@ -216,7 +216,7 @@ ${nav(L, rel, altHref, true)}
         <a class="clink" href="${site.linkedin}" target="_blank" rel="noopener"><span class="cicon">${icon.linkedin}</span><span><small>${L.linkedin}</small><strong dir="ltr">linkedin.com/in/ilanoksenberg</strong></span></a>
       </div>
     </div>
-    <form class="form" id="contact-form" data-endpoint="${esc(site.formEndpoint)}" data-wa="${site.whatsapp}" data-sent="${esc(f.sent)}" data-error="${esc(f.error)}" data-required="${esc(f.required)}" novalidate>
+    <form class="form" id="contact-form" data-endpoint="${esc(site.formEndpoint)}" data-wa="${site.whatsapp}" data-sent="${esc(f.sent)}" data-sending="${esc(f.sending)}" data-error="${esc(f.error)}" data-required="${esc(f.required)}" novalidate>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <div class="row2">
         <label>${f.name}<input name="name" type="text" autocomplete="name" placeholder="${f.namePh}" required></label>

@@ -70,6 +70,7 @@
       if (data.get('email')) data.append('_replyto', data.get('email'));
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
+      status.textContent = form.dataset.sending;
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json().catch(function () { return {}; }); })
         .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'rejected'); form.reset(); form.classList.add('sent'); status.textContent = form.dataset.sent; })
