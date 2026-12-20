@@ -144,7 +144,7 @@ function card(L, p, rel) {
       <div><h4 class="eyebrow">${L.labels.problem}</h4><p>${esc(c.problem)}</p></div>
       <div class="span2"><h4 class="eyebrow">${L.labels.does}</h4><ul class="arrows">${c.feats.map(([ft]) => `<li>${esc(ft)}</li>`).join('')}</ul></div>
     </div>
-    ${(() => { const sh = shotsOf(p.id); const ph = sh.every((x) => x.phone); return sh.length ? `<a class="card-shots${ph ? ' phones' : ''}" href="${page}#shots">${sh.slice(0, ph ? 4 : 3).map((x) => `<span class="shot${x.phone ? ' is-phone' : ''}">${shotImg(L, p, x, up(rel))}</span>`).join('')}</a>` : ''; })()}
+    ${(() => { const sh = shotsOf(p.id); const ph = sh.every((x) => x.phone); const show = ph ? sh.slice(0, 4) : sh.filter((x) => !x.phone).slice(0, 3); return sh.length ? `<a class="card-shots${ph ? ' phones' : ''}" href="${page}#shots">${show.map((x) => `<span class="shot${x.phone ? ' is-phone' : ''}">${shotImg(L, p, x, up(rel))}</span>`).join('')}</a>` : ''; })()}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${factLabel(L, k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${L.labels.stack}</dt><dd dir="ltr">${esc(p.stack)}</dd></div></dl>
     <div class="btn-row"><a class="btn btn-light" href="${page}">${p.kind === 'Stealth' ? L.earlyAccess : L.productPage} ${icon.arrow}</a>${links}</div>
   </div>
@@ -282,7 +282,7 @@ ${nav(L, rel, base + alt, false)}
     <div class="grid3">${c.feats.map(([h, d]) => `<div class="panel"><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   </section>
   ${c.arch.length ? `<section class="section-sm"><h2 class="eyebrow">${L.labels.built}</h2>
-    <div class="arch">${c.arch.map(([h, d]) => `<div><span class="eyebrow">${esc(h)}</span><p dir="auto">${esc(d)}</p></div>`).join('')}</div></section>` : ''}
+    <div class="arch">${c.arch.map(([h, d]) => `<div><span class="eyebrow">${esc(h)}</span><p dir="${L.dir}">${esc(d)}</p></div>`).join('')}</div></section>` : ''}
   ${c.biz ? `<section class="grid2 section-sm">
     <div class="panel"><h2 class="eyebrow">${bizLabel}</h2><p>${esc(c.biz)}</p></div>
     <div class="panel"><h2 class="eyebrow">${L.labels.eng}</h2><p>${esc(c.eng)}</p></div>
