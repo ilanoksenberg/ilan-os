@@ -63,6 +63,33 @@ const shotsOf = (id) => {
 const shotAlt = (L, p, s) => `${p[L.lang].name} — ${(p.shotCaptions && p.shotCaptions[s.src.split('/').pop()]?.[L.lang]) || s.name}`;
 const shotImg = (L, p, s, base, lazy = true) => `<img src="${base}${s.src}" width="${s.w}" height="${s.h}" alt="${esc(shotAlt(L, p, s))}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 
+// Showcase: a device "stage" (laptop + phone, or a fan of phones) and an "inside the app" story.
+const laptop = (L, p, s, base, lazy) => `<div class="dev-laptop"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i></div>${shotImg(L, p, s, base, lazy)}</div>`;
+const phone = (L, p, s, base, lazy, cls = '') => `<div class="dev-phone${cls}">${shotImg(L, p, s, base, lazy)}</div>`;
+function stage(L, p, base, { mini = false, href = '' } = {}) {
+  const sh = shotsOf(p.id);
+  if (!sh.length) return '';
+  const desk = sh.filter((x) => !x.phone), phones = sh.filter((x) => x.phone);
+  const tag = href ? 'a' : 'div';
+  const attrs = `class="stage stage-${p.id}${mini ? ' is-mini' : ''}${desk.length ? ' has-laptop' : ' is-fan'}"${href ? ` href="${href}"` : ''} aria-hidden="${href ? 'false' : 'true'}"${href ? ` aria-label="${esc(p[L.lang].name)}"` : ''}`;
+  if (desk.length) return `<${tag} ${attrs}>${laptop(L, p, desk[0], base, mini)}${phones[0] ? phone(L, p, phones[0], base, mini) : ''}</${tag}>`;
+  const n = mini ? 3 : Math.min(5, phones.length);
+  const order = phones.slice(0, n);
+  return `<${tag} ${attrs}>${order.map((x, i) => phone(L, p, x, base, mini, ` f${n}-${i}`)).join('')}</${tag}>`;
+}
+function story(L, p, base) {
+  const sh = shotsOf(p.id);
+  if (sh.length < 2) return '';
+  const he = L.lang === 'he';
+  return `<section class="section-sm story" id="shots" aria-label="${he ? 'בתוך המוצר' : 'Inside the product'}">
+    <h2 class="eyebrow">${he ? 'בתוך המוצר' : 'Inside the product'}</h2>
+    <div class="story-in">
+      <ol class="story-list" role="tablist">${sh.map((x, i) => `<li><button type="button" role="tab" id="st-${i}" aria-controls="sv-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="story-n mono">${String(i + 1).padStart(2, '0')}</span><span>${esc(shotAlt(L, p, x).split(' — ').slice(1).join(' — ') || x.name)}</span></button></li>`).join('')}</ol>
+      <div class="story-view">${sh.map((x, i) => `<figure class="story-shot${x.phone ? ' is-phone' : ''}" role="tabpanel" id="sv-${i}" aria-labelledby="st-${i}"${i ? ' hidden' : ''}>${x.phone ? phone(L, p, x, base, i > 0) : `<div class="story-frame">${shotImg(L, p, x, base, i > 0)}</div>`}</figure>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
 const linkLabel = (L, key) => ({ visitSite: L.visitSite, openApp: L.openApp }[key] || key);
 
 function head(L, { title, description, rel, alt, canonical }) {
@@ -144,7 +171,7 @@ function card(L, p, rel) {
       <div><h4 class="eyebrow">${L.labels.problem}</h4><p>${esc(c.problem)}</p></div>
       <div class="span2"><h4 class="eyebrow">${L.labels.does}</h4><ul class="arrows">${c.feats.map(([ft]) => `<li>${esc(ft)}</li>`).join('')}</ul></div>
     </div>
-    ${(() => { const sh = shotsOf(p.id); const ph = sh.every((x) => x.phone); const show = ph ? sh.slice(0, 4) : sh.filter((x) => !x.phone).slice(0, 3); return sh.length ? `<a class="card-shots${ph ? ' phones' : ''}" href="${page}#shots">${show.map((x) => `<span class="shot${x.phone ? ' is-phone' : ''}">${shotImg(L, p, x, up(rel))}</span>`).join('')}</a>` : ''; })()}
+    ${stage(L, p, up(rel), { mini: true, href: `${page}#shots` })}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${factLabel(L, k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${L.labels.stack}</dt><dd dir="ltr">${esc(p.stack)}</dd></div></dl>
     <div class="btn-row"><a class="btn btn-light" href="${page}">${p.kind === 'Stealth' ? L.earlyAccess : L.productPage} ${icon.arrow}</a>${links}</div>
   </div>
@@ -271,7 +298,7 @@ ${nav(L, rel, base + alt, false)}
     <div class="btn-row">${links}${talk}</div>
   </header>
   ${stealth ? `<div class="stealth-band"><span>${L.stealthNote}</span></div>` : ''}
-  ${(() => { const sh = shotsOf(p.id); return sh.length ? `<section class="gallery${sh.every((x) => x.phone) ? ' phones' : ''}" id="shots" aria-label="${L.lang === 'he' ? 'צילומי מסך' : 'Screenshots'}">${sh.map((x, i) => `<a class="shot${x.phone ? ' is-phone' : ''}" href="${base}${x.src}" target="_blank" rel="noopener">${shotImg(L, p, x, base, i > 0)}</a>`).join('')}</section>` : ''; })()}
+  ${stage(L, p, base)}
   <section class="cols3">
     <div><h2 class="eyebrow">${L.labels.problem}</h2><p>${esc(c.problem)}</p></div>
     <div><h2 class="eyebrow">${stealth ? L.labels.building : L.labels.product}</h2><p>${esc(c.product)}</p></div>
@@ -281,6 +308,7 @@ ${nav(L, rel, base + alt, false)}
     <h2 class="eyebrow">${L.labels.does}</h2>
     <div class="grid3">${c.feats.map(([h, d]) => `<div class="panel"><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   </section>
+  ${story(L, p, base)}
   ${c.arch.length ? `<section class="section-sm"><h2 class="eyebrow">${L.labels.built}</h2>
     <div class="arch">${c.arch.map(([h, d]) => `<div><span class="eyebrow">${esc(h)}</span><ul class="tags" dir="${L.dir}">${d.split(' · ').map((x) => `<li><bdi>${esc(x)}</bdi></li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
   ${c.biz ? `<section class="grid2 section-sm">

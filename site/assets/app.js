@@ -79,3 +79,28 @@
     });
   }
 })();
+
+// "Inside the product": tabs that swap the screen.
+(function () {
+  document.querySelectorAll('.story').forEach(function (st) {
+    var tabs = Array.prototype.slice.call(st.querySelectorAll('[role="tab"]'));
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var rtl = document.documentElement.dir === 'rtl';
+        var next = { ArrowDown: 1, ArrowUp: -1, ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+        if (next) { e.preventDefault(); select((i + next + tabs.length) % tabs.length, true); }
+      });
+    });
+  });
+})();
