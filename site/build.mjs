@@ -6,6 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { site, t, projects } from './content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
+// Cache-busting: asset URLs carry a hash of their content, so a new deploy is fetched at once.
+import { createHash } from 'node:crypto';
+const ver = (f) => createHash('sha1').update(readFileSync(join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
+const V = { css: ver('style.css'), js: ver('app.js') };
 const DIST = join(ROOT, 'dist');
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -84,8 +88,8 @@ function head(L, { title, description, rel, alt, canonical }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="${base}assets/style.css">
-<script defer src="${base}assets/app.js"></script>
+<link rel="stylesheet" href="${base}assets/style.css?v=${V.css}">
+<script defer src="${base}assets/app.js?v=${V.js}"></script>
 </head>`;
 }
 
@@ -352,5 +356,5 @@ write('.nojekyll', '');
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}sitemap.xml\n`);
 const urls = ['en', 'he'].flatMap((l) => [homePath(l), cvPath(l), ...projects.map((p) => projPath(l, p.id))]);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.baseUrl}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found</title><link rel="stylesheet" href="${site.baseUrl}assets/style.css"></head><body><main class="wrap section"><h1>Page not found</h1><p><a class="btn btn-light" href="${site.baseUrl}">Home</a></p></main></body></html>`);
+write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found</title><link rel="stylesheet" href="${site.baseUrl}assets/style.css?v=${V.css}"></head><body><main class="wrap section"><h1>Page not found</h1><p><a class="btn btn-light" href="${site.baseUrl}">Home</a></p></main></body></html>`);
 console.log(`Built ${urls.length} pages into ${DIST}`);
