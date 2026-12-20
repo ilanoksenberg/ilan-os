@@ -59,14 +59,8 @@ export const t = {
       ['Payments & integrations', 'PayMe, Grow, PayPal, Gmail API, Google and Apple sign-in, push notifications'],
       ['Quality', 'Playwright, Jest, Vitest, Maestro, CI on every deploy, security reviews'],
     ],
-    aiTitle: 'How I work with AI',
-    aiLead: 'I build with agentic AI every day — as a process, not a shortcut.',
-    ai: [
-      ['Requirements first', 'A structured interview before any code, so the spec is clear before work starts.'],
-      ['Verification loops', 'Subagents that review and test each change before it lands.'],
-      ['Decision log', 'Every product carries a written log of decisions and conventions the whole team, human or AI, follows.'],
-      ['Tests on every deploy', 'Unit and end-to-end suites run in CI before anything reaches users.'],
-    ],
+    aiTitle: 'With AI',
+    aiNote: 'Agentic AI at every stage — as a process, not a shortcut: requirements before code, subagents that review and test every change, and a written decision log the whole team, human or AI, follows.',
     expTitle: 'Experience',
     exp: [
       ['2021 — 2026', 'Senior Full-Stack Engineer, frontend lead', 'ZoomInfo', 'Micro-frontends with Nx, a client-side caching layer, NestJS microservices on Pub/Sub, an AI-assisted filter builder, Figma-to-code with MCP.'],
@@ -127,14 +121,8 @@ export const t = {
       ['סליקה ואינטגרציות', 'PayMe, Grow, PayPal, Gmail API, התחברות עם Google ו-Apple, התראות פוש'],
       ['איכות', 'Playwright, Jest, Vitest, Maestro, בדיקות בכל פריסה, סקירות אבטחה'],
     ],
-    aiTitle: 'איך אני עובד עם AI',
-    aiLead: 'אני בונה עם סוכני AI כל יום — כתהליך עבודה, לא כקיצור דרך.',
-    ai: [
-      ['קודם דרישות', 'ראיון מובנה לפני כל שורת קוד, כך שהאפיון ברור לפני שמתחילים.'],
-      ['לולאות אימות', 'סוכני משנה שסוקרים ובודקים כל שינוי לפני שהוא נכנס.'],
-      ['יומן החלטות', 'לכל מוצר יש תיעוד כתוב של החלטות ומוסכמות שכל הצוות — אנושי או AI — עובד לפיו.'],
-      ['בדיקות בכל פריסה', 'בדיקות יחידה ובדיקות מקצה לקצה רצות ב-CI לפני שמשהו מגיע למשתמשים.'],
-    ],
+    aiTitle: 'עם AI',
+    aiNote: 'סוכני AI בכל שלב — כתהליך עבודה, לא כקיצור דרך: אפיון לפני קוד, סוכני משנה שסוקרים ובודקים כל שינוי, ויומן החלטות כתוב שכל הצוות, אנושי או AI, עובד לפיו.',
     expTitle: 'ניסיון',
     exp: [
       ['2021 — 2026', 'מפתח Full-Stack בכיר ומוביל פרונטאנד', 'ZoomInfo', 'מעבר למיקרו-פרונטאנד עם Nx, שכבת מטמון בצד הלקוח, מיקרו-שירותים ב-NestJS על Pub/Sub, בונה פילטרים בעזרת AI, וסנכרון Figma לקוד עם MCP.'],

@@ -204,6 +204,7 @@ ${nav(L, rel, altHref, true)}
 <section class="wrap section" id="how" aria-labelledby="loop-t">
   <h2 class="eyebrow" id="loop-t">${L.loopTitle}</h2>
   <ol class="loop">${L.loop.map(([s, d], i) => `<li${i === 5 ? ' class="hot"' : ''}><strong>${s}</strong><span>${d}</span></li>`).join('')}</ol>
+  <p class="ai-note"><strong>${L.aiTitle}</strong><span>${L.aiNote}</span></p>
 </section>
 
 <section class="wrap section" id="products" aria-labelledby="prod-t">
@@ -224,11 +225,6 @@ ${nav(L, rel, altHref, true)}
   <div class="stack-grid">${L.stack.map(([h, d]) => `<div class="stack-item"><h3 class="eyebrow">${h}</h3><p dir="${L.dir}">${d}</p></div>`).join('')}</div>
 </section>
 
-<section class="wrap section" aria-labelledby="ai-t">
-  <h2 class="h2" id="ai-t">${L.aiTitle}</h2>
-  <p class="sub">${L.aiLead}</p>
-  <div class="grid4">${L.ai.map(([h, d]) => `<div class="panel"><h3>${h}</h3><p>${d}</p></div>`).join('')}</div>
-</section>
 
 <section class="wrap section" id="experience" aria-labelledby="exp-t">
   <h2 class="h2" id="exp-t">${L.expTitle}</h2>
