@@ -73,7 +73,7 @@ export const t = {
     contactLead: 'A new venture, a product that needs a tech partner, or a team that needs a senior engineer — tell me about it.',
     phone: 'Phone', whatsapp: 'WhatsApp', whatsappCta: 'Message me on WhatsApp', linkedin: 'LinkedIn',
     form: { name: 'Name', namePh: 'Your name', email: 'Email', emailPh: 'you@company.com', topic: 'What is it about?', topics: ['New product', 'Tech partner', 'Senior role', 'Something else'], message: 'Message', messagePh: 'A few words about the product, where it stands and what you need', send: 'Send message', sending: 'Sending…', note: 'Goes straight to me.', sent: 'Thanks — message sent. I’ll get back to you soon.', error: 'Something went wrong. Please try WhatsApp instead.', required: 'Please add your name and a message.' },
-    footer: 'Built and run end to end by Ilan Oksenberg.',
+    footer: 'Built and run end to end.',
     proof: [['Founder', 'my own products, from idea to launch'], ['Tech partner', 'co-building products with founders'], ['Senior engineer', 'enterprise SaaS at ZoomInfo'], ['Team lead', 'led and mentored a front-end group']],
   },
   he: {
@@ -135,7 +135,7 @@ export const t = {
     contactLead: 'מיזם חדש, מוצר שצריך שותף טכנולוגי, או צוות שצריך מהנדס בכיר — ספרו לי.',
     phone: 'טלפון', whatsapp: 'וואטסאפ', whatsappCta: 'שלחו לי הודעה בוואטסאפ', linkedin: 'לינקדאין',
     form: { name: 'שם', namePh: 'השם שלך', email: 'אימייל', emailPh: 'you@company.com', topic: 'במה מדובר?', topics: ['מוצר חדש', 'שותף טכנולוגי', 'משרה בכירה', 'משהו אחר'], message: 'הודעה', messagePh: 'כמה מילים על המוצר, איפה הוא עומד ומה צריך', send: 'שליחה', sending: 'שולח…', note: 'מגיע ישירות אליי.', sent: 'תודה — ההודעה נשלחה. אחזור אליך בקרוב.', error: 'משהו השתבש. אפשר לכתוב לי בוואטסאפ.', required: 'נא למלא שם והודעה.' },
-    footer: 'נבנה ומתופעל מקצה לקצה על ידי אילן אוקסנברג.',
+    footer: 'נבנה ומתופעל מקצה לקצה.',
     proof: [['יזם', 'מוצרים משלי, מרעיון ועד השקה'], ['שותף טכנולוגי', 'בונה מוצרים יחד עם יזמים'], ['מהנדס בכיר', 'SaaS ארגוני ב-ZoomInfo'], ['ראש צוות', 'הובלה והנחיה של קבוצת פרונטאנד']],
   },
 };

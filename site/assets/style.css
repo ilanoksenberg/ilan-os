@@ -156,6 +156,7 @@ html[lang="he"] .hero h1 { letter-spacing: -0.01em; line-height: 1.12; }
 @media (max-width: 1000px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } }
 
+.nw { white-space: nowrap; }
 .stack-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .stack-item { padding: 20px; border-inline-end: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .stack-item p { font-size: 14px; color: var(--soft); line-height: 1.55; }
@@ -336,6 +337,7 @@ html[lang="he"] .cv h2 { letter-spacing: 0; font-family: var(--font); font-weigh
 .stage.is-mini.has-laptop .dev-phone { width: 19%; bottom: -30%; }
 .stage.is-mini.is-fan { aspect-ratio: 16 / 6.2; }
 .stage.is-mini.is-fan .dev-phone { width: 20%; bottom: -31%; }
+.is-mini .dev-bar { height: 18px; gap: 5px; } .is-mini .dev-bar i { width: 7px; height: 7px; }
 .stage.is-mini:hover { border-color: color-mix(in srgb, var(--glow) 60%, #23232c); }
 @media (max-width: 760px) {
   .stage.has-laptop { aspect-ratio: 4 / 3.1; padding: 22px 16px 0; }
@@ -346,6 +348,12 @@ html[lang="he"] .cv h2 { letter-spacing: 0; font-family: var(--font); font-weigh
   .f5-3, .f5-4 { display: none; }
   .stage.is-mini.has-laptop, .stage.is-mini.is-fan { aspect-ratio: 16 / 9; }
   .stage.is-mini.is-fan .dev-phone { width: 28%; bottom: -25%; }
+  .stage.is-mini.has-laptop { padding: 14px 14px 0; }
+  .stage.is-mini.has-laptop .dev-laptop { width: 86%; }
+  .stage.is-mini.has-laptop .dev-phone { width: 26%; bottom: -22%; inset-inline-end: 10px; }
+  .is-mini .dev-laptop, .stage.has-laptop .dev-laptop { padding: 0 5px; border-radius: 9px 9px 0 0; }
+  .is-mini .dev-bar, .stage.has-laptop .dev-bar { height: 14px; gap: 4px; }
+  .is-mini .dev-bar i, .stage.has-laptop .dev-bar i { width: 5px; height: 5px; }
 }
 
 /* ---------- Showcase: inside the product (tabs + screen) ---------- */

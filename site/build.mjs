@@ -144,10 +144,16 @@ function nav(L, rel, altHref, onHome) {
 function footer(L) {
   return `<footer class="footer"><div class="wrap footer-in">
   <span>© ${new Date().getFullYear()} ${esc(site.name[L.lang])} · ${L.footer}</span>
-  <span class="footer-links"><a href="${site.baseUrl}${cvPath(L.lang)}">${L.lang === 'he' ? 'קורות חיים' : 'CV'}</a><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn</a><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></span>
+  <span class="footer-links"><a href="${site.baseUrl}${cvPath(L.lang)}">${L.lang === 'he' ? 'קורות חיים' : 'CV'}</a><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn</a><a href="${waLink(L)}" rel="noopener" target="_blank">WhatsApp</a></span>
 </div></footer>`;
 }
 
+const waText = (L, about) => L.lang === 'he'
+  ? `היי אילן, הגעתי מהפורטפוליו שלך${about ? ` (${about})` : ''} ואשמח לדבר.`
+  : `Hi Ilan, I found you through your portfolio${about ? ` (${about})` : ''} and would love to talk.`;
+const waLink = (L, about) => esc(`${site.whatsapp}?text=${encodeURIComponent(waText(L, about))}`);
+// Hebrew lists of mostly-English items: isolate each item and separate with a middle dot, so commas don't jump sides.
+const skillList = (L, d) => L.lang !== 'he' ? d : d.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).map((x) => `<bdi${x.length < 26 ? ' class="nw"' : ''}>${x}</bdi>`).join(' · ');
 const urlOf = (L, p) => (L.lang === 'he' && p.urlHe) || p.url;
 const stackOf = (L, p) => (L.lang === 'he' && p.stackHe) || p.stack;
 const kindBadge = (L, kind) => `<span class="badge badge-${kind.toLowerCase()}">${L.kinds[kind]}</span>`;
@@ -196,7 +202,7 @@ ${nav(L, rel, altHref, true)}
     <h1>${L.h1a} <span class="accent">${L.h1b}</span></h1>
     <div class="hero-side">
       <p class="lead">${L.lead}</p>
-      <div class="btn-row"><a class="btn btn-light" href="#contact">${L.ctaPrimary}</a><a class="btn btn-wa" href="${site.whatsapp}" target="_blank" rel="noopener">${icon.whatsapp}${L.ctaWhatsapp}</a><a class="btn btn-ghost" href="${cvPath(lang).replace(rel, '')}">${lang === 'he' ? 'קורות חיים' : 'CV'}</a></div>
+      <div class="btn-row"><a class="btn btn-light" href="#contact">${L.ctaPrimary}</a><a class="btn btn-wa" href="${waLink(L)}" target="_blank" rel="noopener">${icon.whatsapp}${L.ctaWhatsapp}</a><a class="btn btn-ghost" href="${cvPath(lang).replace(rel, '')}">${lang === 'he' ? 'קורות חיים' : 'CV'}</a></div>
     </div>
   </div>
 </section>
@@ -222,7 +228,7 @@ ${nav(L, rel, altHref, true)}
 
 <section class="wrap section" aria-labelledby="stack-t">
   <h2 class="h2" id="stack-t">${L.stackTitle}</h2>
-  <div class="stack-grid">${L.stack.map(([h, d]) => `<div class="stack-item"><h3 class="eyebrow">${h}</h3><p dir="${L.dir}">${d}</p></div>`).join('')}</div>
+  <div class="stack-grid">${L.stack.map(([h, d]) => `<div class="stack-item"><h3 class="eyebrow">${h}</h3><p dir="${L.dir}">${skillList(L, d)}</p></div>`).join('')}</div>
 </section>
 
 
@@ -239,7 +245,7 @@ ${nav(L, rel, altHref, true)}
       <p class="sub">${L.contactLead}</p>
       <div class="contact-links">
         <a class="clink" href="tel:${site.phone}"><span class="cicon">${icon.phone}</span><span><small>${L.phone}</small><strong dir="ltr">${site.phoneDisplay}</strong></span></a>
-        <a class="clink clink-wa" href="${site.whatsapp}" target="_blank" rel="noopener"><span class="cicon">${icon.whatsapp}</span><span><small>${L.whatsapp}</small><strong>${L.whatsappCta}</strong></span></a>
+        <a class="clink clink-wa" href="${waLink(L)}" target="_blank" rel="noopener"><span class="cicon">${icon.whatsapp}</span><span><small>${L.whatsapp}</small><strong>${L.whatsappCta}</strong></span></a>
         <a class="clink" href="${site.linkedin}" target="_blank" rel="noopener"><span class="cicon">${icon.linkedin}</span><span><small>${L.linkedin}</small><strong dir="ltr">linkedin.com/in/ilanoksenberg</strong></span></a>
       </div>
     </div>
@@ -313,7 +319,7 @@ ${nav(L, rel, base + alt, false)}
   </section>` : ''}
   <section class="p-cta panel">
     <h2>${L.contactTitle}</h2>
-    <div class="btn-row"><a class="btn btn-light" href="${homeHref}#contact">${L.nav.cta} ${icon.arrow}</a><a class="btn btn-wa" href="${site.whatsapp}" target="_blank" rel="noopener">${icon.whatsapp}${L.ctaWhatsapp}</a></div>
+    <div class="btn-row"><a class="btn btn-light" href="${homeHref}#contact">${L.nav.cta} ${icon.arrow}</a><a class="btn btn-wa" href="${waLink(L, c.name)}" target="_blank" rel="noopener">${icon.whatsapp}${L.ctaWhatsapp}</a></div>
   </section>
 </main>
 ${footer(L)}
@@ -355,7 +361,7 @@ function cvPage(lang) {
     <div class="cv-grid">${picks.map((p) => `<div class="cv-item"><div class="cv-row"><strong>${esc(p[lang].name)}</strong><span class="cv-when">${L.kinds[p.kind]}</span></div><p>${esc(p[lang].card)}</p></div>`).join('')}</div>
   </section>
   <section><h2>${k.stack}</h2>
-    <dl class="cv-skills">${L.stack.map(([h, d]) => `<div><dt>${h}</dt><dd dir="${L.dir}">${d}</dd></div>`).join('')}</dl>
+    <dl class="cv-skills">${L.stack.map(([h, d]) => `<div><dt>${h}</dt><dd dir="${L.dir}">${skillList(L, d)}</dd></div>`).join('')}</dl>
   </section>
 </main>
 </body>
