@@ -411,6 +411,10 @@ export const projects = [
   },
   {
     id: 'nibit', kind: 'Client', url: 'retail · live', urlHe: 'קמעונאות · פעיל',
+    shotCaptions: {
+      '01-cart.webp': { en: 'Self-checkout cart — promotions, coupons and loyalty discounts applied live', he: 'עגלת הקופה — מבצעים, קופונים והנחות מועדון בזמן אמת' },
+      '02-product-search.webp': { en: 'Unbarcoded produce — pick by category or search on the touch keyboard', he: 'ירקות ופירות בלי ברקוד — בחירה לפי קטגוריה או חיפוש במקלדת המגע' },
+    },
     links: [],
     stack: 'Angular · NestJS · real-time hardware',
     en: {
