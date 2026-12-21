@@ -19,7 +19,7 @@ python3 -m http.server 8000 --directory site/dist
 
 ## Contact form
 
-No third-party service. Submitting opens the visitor's email app with a message to `email` in `site/content.mjs`, subject and body already filled in; a WhatsApp link with the same message is offered next to it. A hidden honeypot field drops most bots.
+No third-party service. `contact/Code.gs` is a small Google Apps Script that runs on your own Google account and emails each message from your Gmail to you. Deploy it as a web app (Execute as: Me, Who has access: Anyone) and put its `/exec` URL in `formEndpoint` in `site/content.mjs`. With `formEndpoint` empty, submitting opens the visitor's email app with the message filled in. A WhatsApp link is offered if sending fails, and a hidden honeypot field drops most bots.
 
 ## Screenshots
 

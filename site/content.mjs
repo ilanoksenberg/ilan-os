@@ -10,6 +10,8 @@ export const site = {
   // Contact form: no third-party service. Submitting opens the visitor's email app with a message
   // to this address, already filled in; WhatsApp is offered as the other way.
   email: 'ilanoksenberg@gmail.com',
+  // Web app URL of contact/Code.gs (Google Apps Script on your account). Empty: the form opens the email app.
+  formEndpoint: '',
 };
 
 export const t = {
@@ -72,7 +74,7 @@ export const t = {
     contactTitle: 'Have a product in mind? Let’s build it.',
     contactLead: 'A new venture, a product that needs a tech partner, or a team that needs a senior engineer? Tell me about it.',
     phone: 'Phone', whatsapp: 'WhatsApp', whatsappCta: 'Message me on WhatsApp', linkedin: 'LinkedIn',
-    form: { name: 'Name', namePh: 'Your name', email: 'Email', emailPh: 'you@company.com', topic: 'What is it about?', topics: ['New product', 'Tech partner', 'Senior role', 'Something else'], message: 'Message', messagePh: 'A few words about the product, where it stands and what you need', send: 'Send message', sending: 'Sending…', note: 'Opens your email app, addressed to me.', sent: 'Your email app opened with the message ready. Just press send.', error: 'The message didn’t go through.', waSend: 'No email app? Send it on WhatsApp', required: 'Please add your name and a message.' },
+    form: { name: 'Name', namePh: 'Your name', email: 'Email', emailPh: 'you@company.com', topic: 'What is it about?', topics: ['New product', 'Tech partner', 'Senior role', 'Something else'], message: 'Message', messagePh: 'A few words about the product, where it stands and what you need', send: 'Send message', sending: 'Sending…', note: 'Goes straight to my inbox.', sent: 'Thanks, message sent. I’ll get back to you soon.', mailOpened: 'Your email app opened with the message ready. Just press send.', error: 'The message didn’t go through.', waSend: 'Send it on WhatsApp', required: 'Please add your name and a message.' },
     footer: 'Built and run end to end.',
     proof: [['Founder', 'my own products, from idea to launch'], ['Tech partner', 'co-building products with founders'], ['Senior engineer', 'enterprise SaaS at ZoomInfo'], ['Team lead', 'led and mentored a front-end group']],
   },
@@ -135,7 +137,7 @@ export const t = {
     contactTitle: 'יש לך מוצר בראש? בוא נבנה אותו.',
     contactLead: 'מיזם חדש, מוצר שצריך שותף טכנולוגי, או צוות שצריך מהנדס בכיר? ספרו לי.',
     phone: 'טלפון', whatsapp: 'וואטסאפ', whatsappCta: 'שלחו לי הודעה בוואטסאפ', linkedin: 'לינקדאין',
-    form: { name: 'שם', namePh: 'השם שלך', email: 'אימייל', emailPh: 'you@company.com', topic: 'במה מדובר?', topics: ['מוצר חדש', 'שותף טכנולוגי', 'משרה בכירה', 'משהו אחר'], message: 'הודעה', messagePh: 'כמה מילים על המוצר, איפה הוא עומד ומה צריך', send: 'שליחה', sending: 'שולח…', note: 'נפתח באפליקציית המייל שלך, ישירות אליי.', sent: 'אפליקציית המייל נפתחה עם ההודעה מוכנה. רק ללחוץ שליחה.', error: 'ההודעה לא נשלחה.', waSend: 'אין אפליקציית מייל? לשלוח בוואטסאפ', required: 'נא למלא שם והודעה.' },
+    form: { name: 'שם', namePh: 'השם שלך', email: 'אימייל', emailPh: 'you@company.com', topic: 'במה מדובר?', topics: ['מוצר חדש', 'שותף טכנולוגי', 'משרה בכירה', 'משהו אחר'], message: 'הודעה', messagePh: 'כמה מילים על המוצר, איפה הוא עומד ומה צריך', send: 'שליחה', sending: 'שולח…', note: 'מגיע ישירות לתיבת המייל שלי.', sent: 'תודה, ההודעה נשלחה. אחזור אליך בקרוב.', mailOpened: 'אפליקציית המייל נפתחה עם ההודעה מוכנה. רק ללחוץ שליחה.', error: 'ההודעה לא נשלחה.', waSend: 'לשלוח בוואטסאפ', required: 'נא למלא שם והודעה.' },
     footer: 'נבנה ומתופעל מקצה לקצה.',
     proof: [['יזם', 'מוצרים משלי, מרעיון ועד השקה'], ['שותף טכנולוגי', 'בונה מוצרים יחד עם יזמים'], ['מהנדס בכיר', 'SaaS ארגוני ב-ZoomInfo'], ['ראש צוות', 'הובלה והנחיה של קבוצת פרונטאנד']],
   },

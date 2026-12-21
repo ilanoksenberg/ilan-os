@@ -61,16 +61,36 @@
       if (data.get('_honey')) return; // bots fill the hidden field
       var topic = (data.get('topic') || '').toString();
       var email = (data.get('email') || '').toString().trim();
-      var body = msg + '\n\n' + name + (email ? '\n' + email : '');
-      var subject = 'Portfolio | ' + topic + ' | ' + name;
-      // No service: hand the message to the visitor's own email app, addressed and filled in.
-      window.location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = form.dataset.sent + ' ';
-      var a = document.createElement('a');
-      a.href = form.dataset.wa + '?text=' + encodeURIComponent(name + ' · ' + topic + (email ? ' · ' + email : '') + '\n\n' + msg);
-      a.target = '_blank'; a.rel = 'noopener'; a.className = 'status-wa';
-      a.textContent = form.dataset.waSend;
-      status.appendChild(a);
+      var mailto = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Portfolio | ' + topic + ' | ' + name) +
+        '&body=' + encodeURIComponent(msg + '\n\n' + name + (email ? '\n' + email : ''));
+      var wa = form.dataset.wa + '?text=' + encodeURIComponent(name + ' · ' + topic + (email ? ' · ' + email : '') + '\n\n' + msg);
+      function link(href, text, blank) {
+        var a = document.createElement('a');
+        a.href = href; a.className = 'status-wa'; a.textContent = text;
+        if (blank) { a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+      }
+      var endpoint = form.dataset.endpoint;
+      if (!endpoint) { // no backend configured: hand the message to the visitor's email app
+        window.location.href = mailto;
+        status.textContent = form.dataset.mailOpened + ' ';
+        status.appendChild(link(wa, form.dataset.waSend, true));
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.textContent = form.dataset.sending;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
+      // A plain-text body keeps this a simple request (no CORS preflight), which Apps Script accepts.
+      fetch(endpoint, { method: 'POST', body: JSON.stringify({ name: name, email: email, topic: topic, message: msg, page: location.href, _honey: '' }), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'rejected'); form.reset(); form.classList.add('sent'); status.textContent = form.dataset.sent; })
+        .catch(function () {
+          status.textContent = form.dataset.error + ' ';
+          status.appendChild(link(wa, form.dataset.waSend, true));
+        })
+        .then(function () { clearTimeout(timer); btn.disabled = false; });
     });
   }
 })();
