@@ -353,7 +353,7 @@ function cvPage(lang) {
       <li dir="ltr"><a href="${site.baseUrl}${homePath(lang)}">${site.baseUrl.replace('https://', '')}${homePath(lang)}</a></li>
     </ul>
   </header>
-  <section><h2>${k.summary}</h2><p>${L.lead}</p></section>
+  <section><h2>${k.summary}</h2><p>${L.cvSummary}</p></section>
   <section><h2>${k.exp}</h2>
     ${L.exp.map(([when, role, org, d]) => `<div class="cv-item"><div class="cv-row"><strong>${role}${org ? ` · ${org}` : ''}</strong><span class="cv-when">${when}</span></div>${d ? `<p>${d}</p>` : ''}</div>`).join('')}
   </section>
