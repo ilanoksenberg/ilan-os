@@ -58,34 +58,19 @@
       var name = (data.get('name') || '').toString().trim();
       var msg = (data.get('message') || '').toString().trim();
       if (!name || !msg) { status.textContent = form.dataset.required; return; }
-      var text = name + ' · ' + (data.get('topic') || '') + (data.get('email') ? ' · ' + data.get('email') : '') + '\n\n' + msg;
-      function waUrl() { return form.dataset.wa + '?text=' + encodeURIComponent(text); }
-      var endpoint = form.dataset.endpoint;
-      if (!endpoint) {
-        window.open(waUrl(), '_blank', 'noopener');
-        return;
-      }
       if (data.get('_honey')) return; // bots fill the hidden field
-      data.append('_subject', 'Portfolio | ' + (data.get('topic') || '') + ' | ' + name);
-      data.append('_template', 'table');
-      if (data.get('email')) data.append('_replyto', data.get('email'));
-      var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      status.textContent = form.dataset.sending;
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
-      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json().catch(function () { return {}; }); })
-        .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'rejected'); form.reset(); form.classList.add('sent'); status.textContent = form.dataset.sent; })
-        .catch(function () {
-          // Keep what they wrote and offer WhatsApp with the message already filled in.
-          status.textContent = form.dataset.error + ' ';
-          var a = document.createElement('a');
-          a.href = waUrl(); a.target = '_blank'; a.rel = 'noopener'; a.className = 'status-wa';
-          a.textContent = form.dataset.waSend;
-          status.appendChild(a);
-        })
-        .then(function () { clearTimeout(timer); btn.disabled = false; });
+      var topic = (data.get('topic') || '').toString();
+      var email = (data.get('email') || '').toString().trim();
+      var body = msg + '\n\n' + name + (email ? '\n' + email : '');
+      var subject = 'Portfolio | ' + topic + ' | ' + name;
+      // No service: hand the message to the visitor's own email app, addressed and filled in.
+      window.location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      status.textContent = form.dataset.sent + ' ';
+      var a = document.createElement('a');
+      a.href = form.dataset.wa + '?text=' + encodeURIComponent(name + ' · ' + topic + (email ? ' · ' + email : '') + '\n\n' + msg);
+      a.target = '_blank'; a.rel = 'noopener'; a.className = 'status-wa';
+      a.textContent = form.dataset.waSend;
+      status.appendChild(a);
     });
   }
 })();

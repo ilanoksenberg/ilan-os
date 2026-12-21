@@ -19,7 +19,7 @@ python3 -m http.server 8000 --directory site/dist
 
 ## Contact form
 
-The form posts to `formEndpoint` in `site/content.mjs` (FormSubmit's AJAX endpoint), which emails each message. The first message triggers a one-time activation email from FormSubmit; click its link. FormSubmit then offers a random alias for the address: put it in the endpoint (`https://formsubmit.co/ajax/<alias>`) so the address isn't in the page. A hidden honeypot field drops most bots. With `formEndpoint` empty, the form opens WhatsApp with the message filled in instead.
+No third-party service. Submitting opens the visitor's email app with a message to `email` in `site/content.mjs`, subject and body already filled in; a WhatsApp link with the same message is offered next to it. A hidden honeypot field drops most bots.
 
 ## Screenshots
 
