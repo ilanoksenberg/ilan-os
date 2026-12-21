@@ -11,7 +11,7 @@ export const site = {
   // to this address, already filled in; WhatsApp is offered as the other way.
   email: 'ilanoksenberg@gmail.com',
   // Web app URL of contact/Code.gs (Google Apps Script on your account). Empty: the form opens the email app.
-  formEndpoint: '',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbwbc_Y7PHxDB07C8Abw1LQkGiRhjvAcoHlPimtUA2RvfTR4U9CVVGyyyBfA4oPlucqadA/exec',
 };
 
 export const t = {
