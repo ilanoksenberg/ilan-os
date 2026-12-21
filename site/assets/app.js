@@ -65,7 +65,7 @@
         return;
       }
       if (data.get('_honey')) return; // bots fill the hidden field
-      data.append('_subject', 'Portfolio — ' + (data.get('topic') || '') + ' — ' + name);
+      data.append('_subject', 'Portfolio | ' + (data.get('topic') || '') + ' | ' + name);
       data.append('_template', 'table');
       if (data.get('email')) data.append('_replyto', data.get('email'));
       var btn = form.querySelector('button[type="submit"]');

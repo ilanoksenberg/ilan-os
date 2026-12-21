@@ -60,7 +60,8 @@ const shotsOf = (id) => {
     return { src: `shots/${id}/${f}`, w, h, phone: w < h, name: f.replace(/^\d+[-_]?/, '').replace(/\.\w+$/, '').replace(/[-_]+/g, ' ') };
   });
 };
-const shotAlt = (L, p, s) => `${p[L.lang].name} — ${(p.shotCaptions && p.shotCaptions[s.src.split('/').pop()]?.[L.lang]) || s.name}`;
+const shotCap = (L, p, s) => (p.shotCaptions && p.shotCaptions[s.src.split('/').pop()]?.[L.lang]) || s.name;
+const shotAlt = (L, p, s) => `${p[L.lang].name}: ${shotCap(L, p, s)}`;
 const shotImg = (L, p, s, base, lazy = true) => `<img src="${base}${s.src}" width="${s.w}" height="${s.h}" alt="${esc(shotAlt(L, p, s))}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 
 // Showcase: a device "stage" (laptop + phone, or a fan of phones) and an "inside the app" story.
@@ -84,7 +85,7 @@ function story(L, p, base) {
   return `<section class="section-sm story" id="shots" aria-label="${he ? 'בתוך המוצר' : 'Inside the product'}">
     <h2 class="eyebrow">${he ? 'בתוך המוצר' : 'Inside the product'}</h2>
     <div class="story-in">
-      <ol class="story-list" role="tablist">${sh.map((x, i) => `<li><button type="button" role="tab" id="st-${i}" aria-controls="sv-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="story-n mono">${String(i + 1).padStart(2, '0')}</span><span>${esc(shotAlt(L, p, x).split(' — ').slice(1).join(' — ') || x.name)}</span></button></li>`).join('')}</ol>
+      <ol class="story-list" role="tablist">${sh.map((x, i) => `<li><button type="button" role="tab" id="st-${i}" aria-controls="sv-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="story-n mono">${String(i + 1).padStart(2, '0')}</span><span>${esc(shotCap(L, p, x))}</span></button></li>`).join('')}</ol>
       <div class="story-view">${sh.map((x, i) => `<figure class="story-shot${x.phone ? ' is-phone' : ''}" role="tabpanel" id="sv-${i}" aria-labelledby="st-${i}"${i ? ' hidden' : ''}>${x.phone ? phone(L, p, x, base, i > 0) : `<div class="story-frame">${shotImg(L, p, x, base, i > 0)}</div>`}</figure>`).join('')}</div>
     </div>
   </section>`;
@@ -286,7 +287,7 @@ function projectPage(lang, p) {
   const links = p.links.map(([k, href], i) => `<a class="btn ${i === 0 ? 'btn-light' : 'btn-ghost'}" href="${href}" target="_blank" rel="noopener">${linkLabel(L, k)} ${icon.ext}</a>`).join('');
   const talk = `<a class="btn ${p.links.length ? 'btn-ghost' : 'btn-light'}" href="${homeHref}#contact">${stealth ? L.earlyAccess : L.talk} ${icon.arrow}</a>`;
   const bizLabel = c.bizLabel ? L.labels[c.bizLabel] : L.labels.biz;
-  const html = `${head(L, { title: `${c.name} — ${site.name[lang]}`, description: c.tagline, rel, alt, canonical: rel })}
+  const html = `${head(L, { title: `${c.name} | ${site.name[lang]}`, description: c.tagline, rel, alt, canonical: rel })}
 <body>
 ${nav(L, rel, base + alt, false)}
 <main id="main" class="wrap product">
@@ -341,7 +342,7 @@ function cvPage(lang) {
     ? { summary: 'תקציר', exp: 'ניסיון', products: 'מוצרים נבחרים', stack: 'טכנולוגיות', contact: 'יצירת קשר', print: 'הדפסה', pdf: 'הורדת PDF', back: 'לאתר', title: 'קורות חיים' }
     : { summary: 'Summary', exp: 'Experience', products: 'Selected products', stack: 'Skills', contact: 'Contact', print: 'Print', pdf: 'Download PDF', back: 'Back to site', title: 'CV' };
   const picks = projects.filter((p) => !p.more && p.kind !== 'Stealth' && p.kind !== 'Employer');
-  const html = `${head(L, { title: `${k.title} — ${site.name[lang]}`, description: L.description, rel, alt: cvPath(L.other), canonical: rel })}
+  const html = `${head(L, { title: `${k.title} | ${site.name[lang]}`, description: L.description, rel, alt: cvPath(L.other), canonical: rel })}
 <body class="cv-body">
 <div class="cv-tools wrap"><a class="back" href="${base}${homePath(lang)}">${he ? '→' : '←'} ${k.back}</a><span class="btn-row"><a class="btn btn-ghost btn-sm" href="${base}${cvPath(L.other)}" hreflang="${L.other}">${L.otherLabel}</a><a class="btn btn-ghost btn-sm" href="${base}${cvPdf(lang)}" download>${k.pdf}</a><button class="btn btn-light btn-sm" type="button" onclick="window.print()">${k.print}</button></span></div>
 <main id="main" class="cv">

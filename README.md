@@ -1,11 +1,11 @@
-# ilan-os — Ilan Oksenberg's portfolio site
+# ilan-os: Ilan Oksenberg's portfolio site
 
 A static, bilingual (English / Hebrew) portfolio. No framework and no dependencies.
 
-- `site/content.mjs` — every word on the site, in both languages, plus contact details and the projects.
-- `site/build.mjs` — generates the pages into `site/dist/` (English at `/`, Hebrew at `/he/`, one page per project).
-- `site/assets/` — styles, a little JavaScript, favicon and the social-share image.
-- `.github/workflows/pages.yml` — builds and deploys to GitHub Pages on every push.
+- `site/content.mjs`: every word on the site, in both languages, plus contact details and the projects.
+- `site/build.mjs`: generates the pages into `site/dist/` (English at `/`, Hebrew at `/he/`, one page per project).
+- `site/assets/`: styles, a little JavaScript, favicon and the social-share image.
+- `.github/workflows/pages.yml`: builds and deploys to GitHub Pages on every push.
 
 ## Run locally
 
