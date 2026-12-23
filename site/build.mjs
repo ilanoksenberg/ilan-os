@@ -384,6 +384,7 @@ if (existsSync(SHOTS)) for (const id of readdirSync(SHOTS)) {
   for (const f of readdirSync(d)) if (/\.(png|jpe?g|webp)$/i.test(f)) copyFileSync(join(d, f), join(DIST, 'shots', id, f));
 }
 write('.nojekyll', '');
+write('CNAME', `${new URL(site.baseUrl).host}\n`); // custom domain (also set in the repo's Pages settings)
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}sitemap.xml\n`);
 const urls = ['en', 'he'].flatMap((l) => [homePath(l), cvPath(l), ...projects.map((p) => projPath(l, p.id))]);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.baseUrl}${u}</loc></url>`).join('\n')}\n</urlset>\n`);

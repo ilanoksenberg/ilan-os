@@ -2,7 +2,7 @@
 
 export const site = {
   name: { en: 'Ilan Oksenberg', he: 'אילן אוקסנברג' },
-  baseUrl: 'https://ilanoksenberg.github.io/ilan-os/',
+  baseUrl: 'https://oksenberg.com/',
   phone: '+972545836144',
   phoneDisplay: '+972 54-583-6144',
   whatsapp: 'https://wa.me/972545836144',
