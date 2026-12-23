@@ -17,8 +17,9 @@ export const site = {
 export const t = {
   en: {
     dir: 'ltr', lang: 'en', other: 'he', otherLabel: 'עברית',
-    title: 'Ilan Oksenberg | engineer and product builder',
-    description: 'Software engineer with a business mindset. I take products from idea to launch: discovery, product and UX, the full stack, cloud and data, launch, payments and growth.',
+    title: 'Ilan Oksenberg | Software engineer with a business mindset',
+    description: 'Ilan Oksenberg builds web and mobile products end to end: product, full-stack code, cloud, launch and growth. Founder of Bodek and YAI Academy.',
+    cvDescription: 'CV of Ilan Oksenberg: senior full-stack engineer, frontend lead and founder. Experience, selected products and skills, with a PDF to download.',
     nav: { products: 'Products', how: 'How I work', experience: 'Experience', contact: 'Contact', cta: 'Let’s build something', menu: 'Menu' },
     available: 'Open to new products and partnerships',
     eyebrow: 'Engineer · Product builder · Entrepreneur',
@@ -80,8 +81,9 @@ export const t = {
   },
   he: {
     dir: 'rtl', lang: 'he', other: 'en', otherLabel: 'English',
-    title: 'אילן אוקסנברג | מהנדס ובונה מוצרים',
-    description: 'מהנדס תוכנה עם ראש עסקי. לוקח מוצרים מרעיון ועד השקה: גילוי צרכים, מוצר וחוויית משתמש, פיתוח מקצה לקצה, ענן ודאטה, השקה, סליקה וצמיחה.',
+    title: 'אילן אוקסנברג | מהנדס תוכנה עם ראש עסקי',
+    description: 'אילן אוקסנברג בונה מוצרי ווב ומובייל מקצה לקצה: מוצר, פיתוח Full-Stack, ענן, השקה וצמיחה. המייסד של בודק ו-YAI Academy.',
+    cvDescription: 'קורות החיים של אילן אוקסנברג: מפתח Full-Stack בכיר, מוביל פרונטאנד ויזם. ניסיון, מוצרים נבחרים וטכנולוגיות, עם PDF להורדה.',
     nav: { products: 'מוצרים', how: 'איך אני עובד', experience: 'ניסיון', contact: 'צור קשר', cta: 'בוא נבנה משהו', menu: 'תפריט' },
     available: 'פתוח למוצרים ושותפויות חדשים',
     eyebrow: 'מהנדס · בונה מוצרים · יזם',
@@ -156,7 +158,7 @@ export const projects = [
     links: [['visitSite', 'https://bodek-agent.com'], ['openApp', 'https://app.bodek-agent.com']],
     stack: 'Angular PWA · NestJS · GraphQL · MongoDB · Cloud Run · Gemini',
     en: {
-      name: 'Bodek', tagline: 'Electrical inspections from the site visit to a signed report, even with no signal.',
+      name: 'Bodek', seo: 'Electrical inspection app', tagline: 'Electrical inspections from the site visit to a signed report, even with no signal.',
       card: 'Digital inspection platform for licensed electrical inspectors, from the site visit to a signed, shareable report, even with no signal.',
       problem: 'Inspections happen in basements and panel rooms with no reception, on paper and Excel forms full of formulas and pass/fail rules. Mistakes are easy and reports look unprofessional.',
       product: 'An installable app that runs the whole inspection offline, checks every rule as you type, and produces a signed professional report you can share on the spot.',
@@ -168,7 +170,7 @@ export const projects = [
       facts: [['users', 'Licensed electrical inspectors and inspection companies'], ['revenue', 'Plans, credits, free trial and coupons'], ['role', 'Founder: idea, product, full stack, cloud, marketing site']],
     },
     he: {
-      name: 'בודק', tagline: 'בדיקות חשמל מהשטח ועד דוח חתום, גם בלי קליטה.',
+      name: 'בודק', seo: 'אפליקציה לבדיקות חשמל', tagline: 'בדיקות חשמל מהשטח ועד דוח חתום, גם בלי קליטה.',
       card: 'פלטפורמת בדיקות דיגיטלית לבודקי חשמל מוסמכים, מהביקור בשטח ועד דוח חתום שאפשר לשתף, גם בלי קליטה.',
       problem: 'בדיקות נעשות במרתפים ובחדרי לוחות בלי קליטה, על טפסי נייר ואקסל מלאים בנוסחאות ובקריטריונים של עובר/נכשל. קל לטעות, והדוחות לא נראים מקצועיים.',
       product: 'אפליקציה שמותקנת במכשיר, מריצה את כל הבדיקה אופליין, בודקת כל כלל תוך כדי הקלדה ומפיקה דוח מקצועי חתום שאפשר לשתף במקום.',
@@ -192,7 +194,7 @@ export const projects = [
     links: [['visitSite', 'https://yai-academy.com'], ['openApp', 'https://training.yai-academy.com']],
     stack: 'Nx · Angular · NestJS · MongoDB · Cloud Run · Gemini',
     en: {
-      name: 'YAI Academy', tagline: 'Licensing exam prep for electricians, engineers and inspectors: practice, a real exam simulator and AI feedback.',
+      name: 'YAI Academy', seo: 'Electrical licensing exam prep', tagline: 'Licensing exam prep for electricians, engineers and inspectors: practice, a real exam simulator and AI feedback.',
       card: 'Licensing exam prep for electricians, engineers and inspector candidates: practice, exam simulator, AI-graded answers and lectures.',
       problem: 'Candidates prepare from scattered PDFs and old exams, with no realistic practice and no feedback on the oral part of the exam.',
       product: 'One platform for every licensing track: practice by subject, timed exams graded on the server, recorded lectures, engineering calculators and AI-graded oral practice.',
@@ -204,7 +206,7 @@ export const projects = [
       facts: [['users', 'Electricians, engineers, inspector candidates'], ['revenue', 'Plans, paid check packs, coupons and referrals'], ['role', 'Founder: product, full stack, content tools, cloud']],
     },
     he: {
-      name: 'YAI Academy', tagline: 'הכנה לבחינות הרישוי לחשמלאים, מהנדסים ובודקים: תרגול, סימולטור בחינה אמיתי ומשוב AI.',
+      name: 'YAI Academy', seo: 'הכנה לבחינות רישוי בחשמל', tagline: 'הכנה לבחינות הרישוי לחשמלאים, מהנדסים ובודקים: תרגול, סימולטור בחינה אמיתי ומשוב AI.',
       card: 'הכנה לבחינות הרישוי לחשמלאים, מהנדסים ומועמדים לבודקי חשמל: תרגול, סימולטור בחינות, בדיקת תשובות עם AI והרצאות.',
       problem: 'מועמדים מתכוננים מקובצי PDF מפוזרים ומבחינות ישנות, בלי תרגול שמדמה את הבחינה ובלי משוב על החלק בעל-פה.',
       product: 'פלטפורמה אחת לכל מסלולי הרישוי: תרגול לפי נושא, בחינות בזמן שנבדקות בשרת, הרצאות מוקלטות, מחשבונים הנדסיים ותרגול בעל-פה שנבדק ב-AI.',
@@ -227,7 +229,7 @@ export const projects = [
     links: [['visitSite', 'https://www.pico-ai-app.com']],
     stack: 'React Native · Expo · NestJS · Pub/Sub · Vertex AI',
     en: {
-      name: 'PICO', tagline: 'All your parcels in one place: pickup code, point and deadline, straight from your Gmail.',
+      name: 'PICO', seo: 'Parcel pickup tracker from Gmail', tagline: 'All your parcels in one place: pickup code, point and deadline, straight from your Gmail.',
       card: 'Finds your parcel pickups in Gmail (code, pickup point and deadline) and lets a friend collect for you.',
       problem: 'Pickup codes and deadlines are buried in shipping emails, so parcels get missed and sent back.',
       product: 'A mobile app that reads shipping emails as they arrive, extracts the code, pickup point and deadline, reminds you in time and lets a friend pick up for you.',
@@ -239,7 +241,7 @@ export const projects = [
       facts: [['users', 'Online shoppers'], ['revenue', 'Merchant offers after pickup'], ['role', 'Co-builder: backend, AI extraction, cloud']],
     },
     he: {
-      name: 'PICO', tagline: 'כל החבילות שלך במקום אחד: קוד איסוף, נקודה ומועד אחרון, ישר מה-Gmail.',
+      name: 'PICO', seo: 'מעקב חבילות לאיסוף מה-Gmail', tagline: 'כל החבילות שלך במקום אחד: קוד איסוף, נקודה ומועד אחרון, ישר מה-Gmail.',
       card: 'מוצא בג׳ימייל את החבילות שמחכות לאיסוף (קוד, נקודת איסוף ומועד אחרון) ומאפשר לחבר לאסוף בשבילך.',
       problem: 'קודי איסוף ומועדים אחרונים קבורים במיילים של חברות המשלוחים, וחבילות מתפספסות וחוזרות לשולח.',
       product: 'אפליקציה שקוראת את מיילי המשלוחים ברגע שהם מגיעים, מחלצת קוד, נקודת איסוף ומועד אחרון, מזכירה בזמן ומאפשרת לחבר לאסוף בשבילך.',
@@ -256,7 +258,7 @@ export const projects = [
     links: [],
     stack: 'React · NestJS · Postgres · Redis · Python · Gemini · Grok',
     en: {
-      name: 'SWA', tagline: 'AI characters that remember you: chat, voice and images that grow with the relationship.',
+      name: 'SWA', seo: 'AI character platform', tagline: 'AI characters that remember you: chat, voice and images that grow with the relationship.',
       card: 'AI character platform with long-term memory, in-chat image generation and voice input.',
       problem: 'AI chat forgets you between sessions and feels generic. People want characters that remember them and grow with them.',
       product: 'A web app with persistent AI characters: long-term memory, relationship progression, proactive messages, voice notes and images generated inside the chat.',
@@ -268,7 +270,7 @@ export const projects = [
       facts: [['users', 'Consumers, web'], ['revenue', 'Subscriptions'], ['role', 'Co-builder: full stack and AI services']],
     },
     he: {
-      name: 'SWA', tagline: 'דמויות AI שזוכרות אותך: צ׳אט, קול ותמונות שמתפתחים עם הקשר.',
+      name: 'SWA', seo: 'פלטפורמת דמויות AI', tagline: 'דמויות AI שזוכרות אותך: צ׳אט, קול ותמונות שמתפתחים עם הקשר.',
       card: 'פלטפורמת דמויות AI עם זיכרון ארוך-טווח, יצירת תמונות בתוך הצ׳אט והודעות קוליות.',
       problem: 'צ׳אט AI שוכח אותך בין שיחות ומרגיש גנרי. אנשים רוצים דמויות שזוכרות אותם ומתפתחות איתם.',
       product: 'אפליקציית ווב עם דמויות AI קבועות: זיכרון ארוך-טווח, התקדמות בקשר, הודעות יזומות, הודעות קוליות ותמונות שנוצרות בתוך השיחה.',
@@ -291,7 +293,7 @@ export const projects = [
     links: [],
     stack: 'Angular · NestJS GraphQL · MongoDB · Cloud Run · Gemini TTS',
     en: {
-      name: 'PodAcademy', tagline: 'Pod Studio turns anything (a PDF, slides, notes or just a topic) into a podcast episode with AI voices.',
+      name: 'PodAcademy', seo: 'AI podcast studio', tagline: 'Pod Studio turns anything (a PDF, slides, notes or just a topic) into a podcast episode with AI voices.',
       card: 'Pod Studio turns any material or idea into a podcast with AI voices, for creators, teachers, businesses and kids’ learning, with a course builder and an API.',
       problem: 'Good audio takes a studio, voices and editing. Most people with something to say, or a document to share, never turn it into a podcast, and almost nothing exists in Hebrew.',
       product: 'Pod Studio: bring a PDF, slides, free text or just a topic and get a full episode: outline, script, AI characters, audio, transcript and optional questions. From there an episode can go to a course, a learning app, a catalog or your own product through the API.',
@@ -303,7 +305,7 @@ export const projects = [
       facts: [['users', 'Creators, teachers and schools, businesses, families, developers'], ['revenue', 'Plans for creators, course builders and families; licensing; API'], ['role', 'Founder: product and UX, full stack, AI pipeline']],
     },
     he: {
-      name: 'פודקאדמיה', tagline: 'Pod Studio הופך כל דבר (PDF, מצגת, טקסט או רק נושא) לפרק פודקאסט עם קולות AI.',
+      name: 'פודקאדמיה', seo: 'סטודיו פודקאסטים עם AI', tagline: 'Pod Studio הופך כל דבר (PDF, מצגת, טקסט או רק נושא) לפרק פודקאסט עם קולות AI.',
       card: 'Pod Studio הופך כל חומר או רעיון לפודקאסט עם קולות AI, ליוצרים, למורים, לעסקים וללמידה של ילדים, עם בונה קורסים ו-API.',
       problem: 'שמע טוב דורש אולפן, קולות ועריכה. רוב מי שיש לו מה להגיד, או מסמך לשתף, לא הופך אותו לפודקאסט, ובעברית כמעט אין כלום.',
       product: 'Pod Studio: מביאים PDF, מצגת, טקסט חופשי או רק נושא ומקבלים פרק שלם: מבנה, תסריט, דמויות AI, שמע, תמלול ושאלות לפי הצורך. משם הפרק יכול לעבור לקורס, לאפליקציית למידה, לקטלוג או למוצר שלכם דרך ה-API.',
@@ -328,7 +330,7 @@ export const projects = [
     links: [],
     stack: 'Expo · Cloudflare Workers · D1 · R2 · Firebase Auth',
     en: {
-      name: 'Tsomet T', tagline: 'A narrated, interactive comic where kids make the choices, and learn life skills, money and entrepreneurship.',
+      name: 'Tsomet T', seo: 'Interactive comic for kids', tagline: 'A narrated, interactive comic where kids make the choices, and learn life skills, money and entrepreneurship.',
       card: 'Narrated interactive comic that teaches kids life skills, money and entrepreneurship through choices and games.',
       problem: 'Kids learn life skills (staying calm, dealing with bullies, handling money) from lectures they tune out of.',
       product: 'An app of illustrated, narrated chapters set in a fictional city. The child makes choices that carry through the story and plays mini-games along the way.',
@@ -340,7 +342,7 @@ export const projects = [
       facts: [['users', 'Kids and parents'], ['revenue', 'Book purchase or yearly plan, coupons'], ['role', 'Founder: story, product, app, backend']],
     },
     he: {
-      name: 'צומת T', tagline: 'קומיקס אינטראקטיבי מוקרא שבו הילדים מחליטים, ולומדים כישורי חיים, כסף ויזמות.',
+      name: 'צומת T', seo: 'קומיקס אינטראקטיבי לילדים', tagline: 'קומיקס אינטראקטיבי מוקרא שבו הילדים מחליטים, ולומדים כישורי חיים, כסף ויזמות.',
       card: 'קומיקס אינטראקטיבי מוקרא שמלמד ילדים כישורי חיים, התנהלות כלכלית ויזמות דרך בחירות ומשחקים.',
       problem: 'ילדים לומדים כישורי חיים (לשמור על קור רוח, להתמודד עם בריונות, לנהל כסף) מהרצאות שהם מתנתקים מהן.',
       product: 'אפליקציה של פרקים מאוירים ומוקראים בעיר דמיונית. הילד מקבל החלטות שממשיכות לאורך הסיפור ומשחק במיני-משחקים בדרך.',
@@ -357,7 +359,7 @@ export const projects = [
     links: [],
     stack: 'In stealth. Details soon',
     en: {
-      name: 'Crewline', tagline: 'Project management for trade contractors: electrical, carpentry and finishing crews.',
+      name: 'Crewline', seo: 'Project management for trade crews', tagline: 'Project management for trade contractors: electrical, carpentry and finishing crews.',
       card: 'Project management for electrical, carpentry and finishing crews: jobs, people, Gantt schedules and reminders that reach workers on site.',
       problem: 'Trade contractors run jobs from WhatsApp groups and memory. Schedules slip, workers miss tasks, and the owner cannot see where each job stands.',
       product: 'One place for every job: stages and tasks, the crew on each job, a Gantt schedule and reminders that reach workers on site.',
@@ -367,7 +369,7 @@ export const projects = [
       facts: [['users', 'Electrical, carpentry and finishing contractors'], ['status', 'Stealth mode'], ['role', 'Founder: product, full stack, cloud']],
     },
     he: {
-      name: 'Crewline', tagline: 'ניהול פרויקטים לקבלני ביצוע: צוותי חשמל, נגרות וגמר.',
+      name: 'Crewline', seo: 'ניהול פרויקטים לצוותי ביצוע', tagline: 'ניהול פרויקטים לקבלני ביצוע: צוותי חשמל, נגרות וגמר.',
       card: 'ניהול פרויקטים לצוותי חשמל, נגרות וגמר: עבודות, אנשים, גאנטים ותזכורות שמגיעות לעובדים בשטח.',
       problem: 'קבלני ביצוע מנהלים עבודות מקבוצות וואטסאפ ומהזיכרון. לוחות זמנים מחליקים, עובדים מפספסים משימות, ובעל העסק לא רואה איפה כל עבודה עומדת.',
       product: 'מקום אחד לכל עבודה: שלבים ומשימות, הצוות בכל עבודה, גאנט ותזכורות שמגיעות לעובדים בשטח.',
@@ -382,7 +384,7 @@ export const projects = [
     links: [],
     stack: 'In stealth. Details soon',
     en: {
-      name: 'Sitewise', tagline: 'A command center for construction supervisors running several projects at once.',
+      name: 'Sitewise', seo: 'Construction supervision platform', tagline: 'A command center for construction supervisors running several projects at once.',
       card: 'Command center for construction supervisors running several projects at once: schedules, budgets and subcontractors in one place.',
       problem: 'A construction supervisor juggles several sites, each with its own schedule, budget and subcontractors, spread across spreadsheets, calls and messages.',
       product: 'Every project in one view: Gantt schedules and milestones, budget against plan, and each subcontractor’s scope, schedule and progress.',
@@ -392,7 +394,7 @@ export const projects = [
       facts: [['users', 'Construction supervisors and project managers'], ['status', 'Stealth mode'], ['role', 'Founder: product, full stack, cloud']],
     },
     he: {
-      name: 'Sitewise', tagline: 'מרכז שליטה למפקחי בנייה שמנהלים כמה פרויקטים במקביל.',
+      name: 'Sitewise', seo: 'מערכת לפיקוח בנייה', tagline: 'מרכז שליטה למפקחי בנייה שמנהלים כמה פרויקטים במקביל.',
       card: 'מרכז שליטה למפקחי בנייה שמנהלים כמה פרויקטים במקביל: לוחות זמנים, תקציבים וקבלני משנה במקום אחד.',
       problem: 'מפקח בנייה מתמרן בין כמה אתרים, לכל אחד לוח זמנים, תקציב וקבלני משנה משלו, מפוזרים בין גיליונות, שיחות והודעות.',
       product: 'כל הפרויקטים בתצוגה אחת: גאנטים ואבני דרך, תקציב מול תכנון, ולכל קבלן משנה היקף, לוח זמנים והתקדמות.',
@@ -411,7 +413,7 @@ export const projects = [
     links: [],
     stack: 'Angular · NestJS · real-time hardware',
     en: {
-      name: 'Nibit', tagline: 'Self-checkout for supermarkets and stores, in daily use for years.',
+      name: 'Nibit', seo: 'Supermarket self-checkout', tagline: 'Self-checkout for supermarkets and stores, in daily use for years.',
       card: 'Self-checkout for supermarkets and stores: weighing, card payments, loyalty points and staff checks.',
       problem: 'Checkout lines are a bottleneck in supermarkets; shoppers want to scan and pay on their own.',
       product: 'A self-checkout system running in supermarkets and stores, with thousands of shoppers using it every day.',
@@ -423,7 +425,7 @@ export const projects = [
       facts: [['users', 'Supermarket and store shoppers'], ['status', 'Live in stores for years'], ['role', 'Built end to end for the client']],
     },
     he: {
-      name: 'ניביט', tagline: 'קופות בשירות עצמי לסופרמרקטים ולחנויות, בשימוש יומיומי כבר שנים.',
+      name: 'ניביט', seo: 'קופות בשירות עצמי לסופרמרקטים', tagline: 'קופות בשירות עצמי לסופרמרקטים ולחנויות, בשימוש יומיומי כבר שנים.',
       card: 'קופות בשירות עצמי לסופרמרקטים ולחנויות: שקילה, תשלום בכרטיס, נקודות מועדון ובדיקות צוות.',
       problem: 'התורים בקופות הם צוואר בקבוק בסופרמרקט; קונים רוצים לסרוק ולשלם בעצמם.',
       product: 'מערכת קופות בשירות עצמי שרצה בסופרמרקטים ובחנויות, ואלפי קונים משתמשים בה בכל יום.',
@@ -440,7 +442,7 @@ export const projects = [
     links: [],
     stack: 'Angular Signals · Nx · NestJS · GCP',
     en: {
-      name: 'ZoomInfo', tagline: 'Senior full-stack engineer and frontend lead on large customer-facing SaaS products.',
+      name: 'ZoomInfo', seo: 'Senior full-stack and frontend lead', tagline: 'Senior full-stack engineer and frontend lead on large customer-facing SaaS products.',
       card: 'Frontend lead on large customer-facing SaaS products used by sales teams.',
       problem: 'A large monorepo slowed teams down, and heavy data calls made the app slow to load.',
       product: 'Customer-facing SaaS used by sales and marketing teams, built by many teams in parallel.',
@@ -452,7 +454,7 @@ export const projects = [
       facts: [['role', 'Senior full-stack, frontend lead'], ['status', '2021 - 2026'], ['stack', 'Angular Signals, NgRx, RxJS · Nx · NestJS · GCP · Playwright, Jest']],
     },
     he: {
-      name: 'ZoomInfo', tagline: 'מפתח Full-Stack בכיר ומוביל פרונטאנד במוצרי SaaS גדולים שמשרתים לקוחות.',
+      name: 'ZoomInfo', seo: 'Full-Stack בכיר ומוביל פרונטאנד', tagline: 'מפתח Full-Stack בכיר ומוביל פרונטאנד במוצרי SaaS גדולים שמשרתים לקוחות.',
       card: 'מוביל פרונטאנד במוצרי SaaS גדולים שמשמשים צוותי מכירות.',
       problem: 'מונוריפו גדול האט את הצוותים, וקריאות דאטה כבדות גרמו לאפליקציה להיטען לאט.',
       product: 'SaaS שמשמש צוותי מכירות ושיווק, ונבנה על ידי צוותים רבים במקביל.',
@@ -469,7 +471,7 @@ export const projects = [
     links: [['visitSite', 'https://ormarom.co.il']],
     stack: 'Next.js · Tailwind · GitHub Pages',
     en: {
-      name: 'Or Marom', tagline: 'A mobile-first Hebrew site for a therapist, built to turn a visit into a booking.',
+      name: 'Or Marom', seo: 'Website for a therapist', tagline: 'A mobile-first Hebrew site for a therapist, built to turn a visit into a booking.',
       card: 'Mobile-first Hebrew site for a therapist, with one-tap booking, WhatsApp and Waze.',
       problem: 'Most visitors arrive on a phone and need to book in seconds.',
       product: 'A fast static site with one-tap booking, WhatsApp and navigation, in Hebrew right to left.',
@@ -480,7 +482,7 @@ export const projects = [
       facts: [['users', 'Clients of an independent therapist'], ['role', 'Design, build, launch']],
     },
     he: {
-      name: 'אור מרום', tagline: 'אתר בעברית למטפלת, מותאם לנייד, שנבנה להפוך ביקור לקביעת תור.',
+      name: 'אור מרום', seo: 'אתר למטפלת', tagline: 'אתר בעברית למטפלת, מותאם לנייד, שנבנה להפוך ביקור לקביעת תור.',
       card: 'אתר בעברית למטפלת, מותאם לנייד, עם קביעת תור, וואטסאפ ו-Waze בלחיצה.',
       problem: 'רוב המבקרים מגיעים מהטלפון וצריכים לקבוע תור תוך שניות.',
       product: 'אתר סטטי מהיר עם קביעת תור, וואטסאפ וניווט בלחיצה אחת, בעברית מימין לשמאל.',

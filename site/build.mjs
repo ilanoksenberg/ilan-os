@@ -1,6 +1,6 @@
 // Static site generator: node site/build.mjs  →  site/dist/
 // No dependencies. English at /, Hebrew at /he/, one page per project.
-import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync, readFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, t, projects } from './content.mjs';
@@ -93,24 +93,47 @@ function story(L, p, base) {
 
 const linkLabel = (L, key) => ({ visitSite: L.visitSite, openApp: L.openApp }[key] || key);
 
-function head(L, { title, description, rel, alt, canonical }) {
+const personLd = () => ({
+  '@type': 'Person', '@id': `${site.baseUrl}#person`, name: site.name.en, alternateName: site.name.he,
+  jobTitle: 'Software engineer and founder', url: site.baseUrl, image: `${site.baseUrl}assets/og/home-en.png`,
+  sameAs: [site.linkedin], knowsAbout: ['Full-stack development', 'Angular', 'React Native', 'NestJS', 'Google Cloud', 'Product management', 'AI products'],
+});
+const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
+const ogLocale = (lang) => (lang === 'he' ? 'he_IL' : 'en_US');
+const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,:;.\s]+$/, '') + '…');
+function head(L, { title, description, rel, alt, canonical, image, imageAlt, type = 'website', ld = [] }) {
   const base = up(rel);
+  const enUrl = L.lang === 'en' ? canonical : alt;
+  const img = `${site.baseUrl}${image || `assets/og/home-${L.lang}.png`}`;
   return `<!doctype html>
 <html lang="${L.lang}" dir="${L.dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(clip(description))}">
+<meta name="author" content="${esc(site.name[L.lang])}">
 <link rel="canonical" href="${site.baseUrl}${canonical}">
 <link rel="alternate" hreflang="${L.lang}" href="${site.baseUrl}${canonical}">
 <link rel="alternate" hreflang="${L.other}" href="${site.baseUrl}${alt}">
-<meta property="og:type" content="website">
+<link rel="alternate" hreflang="x-default" href="${site.baseUrl}${enUrl}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${esc(site.name[L.lang])}">
+<meta property="og:locale" content="${ogLocale(L.lang)}">
+<meta property="og:locale:alternate" content="${ogLocale(L.other)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:description" content="${esc(clip(description))}">
 <meta property="og:url" content="${site.baseUrl}${canonical}">
-<meta property="og:image" content="${site.baseUrl}assets/og.png">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(imageAlt || title)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(clip(description))}">
+<meta name="twitter:image" content="${img}">
+${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
 <meta name="theme-color" content="#09090B">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,8 +198,8 @@ function card(L, p, rel) {
   </button>
   <div class="card-body" id="d-${p.id}" hidden>
     <div class="card-cols">
-      <div><h4 class="eyebrow">${L.labels.problem}</h4><p>${esc(c.problem)}</p></div>
-      <div class="span2"><h4 class="eyebrow">${L.labels.does}</h4><ul class="arrows">${c.feats.map(([ft]) => `<li>${esc(ft)}</li>`).join('')}</ul></div>
+      <div><h3 class="eyebrow">${L.labels.problem}</h3><p>${esc(c.problem)}</p></div>
+      <div class="span2"><h3 class="eyebrow">${L.labels.does}</h3><ul class="arrows">${c.feats.map(([ft]) => `<li>${esc(ft)}</li>`).join('')}</ul></div>
     </div>
     ${stage(L, p, up(rel), { mini: true, href: `${page}#shots` })}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${factLabel(L, k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${L.labels.stack}</dt><dd dir="ltr">${esc(p.stack)}</dd></div></dl>
@@ -192,7 +215,7 @@ function home(lang) {
   const altHref = up(rel) + alt;
   const hasMore = projects.some((p) => p.more);
   const f = L.form;
-  const html = `${head(L, { title: L.title, description: L.description, rel, alt, canonical: rel })}
+  const html = `${head(L, { title: L.title, description: L.description, rel, alt, canonical: rel, ld: [{ '@context': 'https://schema.org', '@graph': [personLd(), { '@type': 'WebSite', '@id': `${site.baseUrl}#website`, url: site.baseUrl, name: site.name.en, alternateName: site.name.he, inLanguage: ['en', 'he'], publisher: { '@id': `${site.baseUrl}#person` } }, { '@type': 'ProfilePage', url: `${site.baseUrl}${rel}`, inLanguage: L.lang, mainEntity: { '@id': `${site.baseUrl}#person` } }] }] })}
 <body>
 ${nav(L, rel, altHref, true)}
 <main id="main">
@@ -270,7 +293,6 @@ ${nav(L, rel, altHref, true)}
 </section>
 </main>
 ${footer(L)}
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.he, jobTitle: 'Senior Full-Stack Engineer and product builder', url: site.baseUrl, sameAs: [site.linkedin] })}</script>
 </body>
 </html>`;
   write(rel + 'index.html', html);
@@ -287,7 +309,14 @@ function projectPage(lang, p) {
   const links = p.links.map(([k, href], i) => `<a class="btn ${i === 0 ? 'btn-light' : 'btn-ghost'}" href="${href}" target="_blank" rel="noopener">${linkLabel(L, k)} ${icon.ext}</a>`).join('');
   const talk = `<a class="btn ${p.links.length ? 'btn-ghost' : 'btn-light'}" href="${homeHref}#contact">${stealth ? L.earlyAccess : L.talk} ${icon.arrow}</a>`;
   const bizLabel = c.bizLabel ? L.labels[c.bizLabel] : L.labels.biz;
-  const html = `${head(L, { title: `${c.name} | ${site.name[lang]}`, description: c.tagline, rel, alt, canonical: rel })}
+  const html = `${head(L, { title: `${c.name}: ${c.seo || c.tagline.split(/[:.,]/)[0]} | ${site.name[lang]}`, description: c.card || c.tagline, rel, alt, canonical: rel,
+    image: `assets/og/${p.id}-${lang}.png`, imageAlt: `${c.name}: ${c.tagline}`, type: 'article',
+    ld: [{ '@context': 'https://schema.org', '@type': p.kind === 'Employer' ? 'CreativeWork' : 'SoftwareApplication', name: c.name, description: c.card || c.tagline,
+      ...(p.kind === 'Employer' ? {} : { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' }),
+      url: `${site.baseUrl}${rel}`, inLanguage: lang, image: `${site.baseUrl}assets/og/${p.id}-${lang}.png`,
+      ...(p.links && p.links[0] ? { sameAs: p.links.map(([, h]) => h) } : {}),
+      creator: { '@type': 'Person', name: site.name.en, url: site.baseUrl } },
+      crumbs([[site.name[lang], `${site.baseUrl}${homePath(lang)}`], [L.allProducts, `${site.baseUrl}${homePath(lang)}#products`], [c.name, `${site.baseUrl}${rel}`]])] })}
 <body>
 ${nav(L, rel, base + alt, false)}
 <main id="main" class="wrap product">
@@ -342,7 +371,7 @@ function cvPage(lang) {
     ? { summary: 'תקציר', exp: 'ניסיון', products: 'מוצרים נבחרים', stack: 'טכנולוגיות', contact: 'יצירת קשר', print: 'הדפסה', pdf: 'הורדת PDF', back: 'לאתר', title: 'קורות חיים' }
     : { summary: 'Summary', exp: 'Experience', products: 'Selected products', stack: 'Skills', contact: 'Contact', print: 'Print', pdf: 'Download PDF', back: 'Back to site', title: 'CV' };
   const picks = projects.filter((p) => !p.more && p.kind !== 'Stealth' && p.kind !== 'Employer');
-  const html = `${head(L, { title: `${k.title} | ${site.name[lang]}`, description: L.description, rel, alt: cvPath(L.other), canonical: rel })}
+  const html = `${head(L, { title: `${k.title} | ${site.name[lang]}`, description: L.cvDescription, rel, alt: cvPath(L.other), canonical: rel, type: 'profile', ld: [{ '@context': 'https://schema.org', ...personLd() }] })}
 <body class="cv-body">
 <div class="cv-tools wrap"><a class="back" href="${base}${homePath(lang)}">${he ? '→' : '←'} ${k.back}</a><span class="btn-row"><a class="btn btn-ghost btn-sm" href="${base}${cvPath(L.other)}" hreflang="${L.other}">${L.otherLabel}</a><a class="btn btn-ghost btn-sm" href="${base}${cvPdf(lang)}" download>${k.pdf}</a><button class="btn btn-light btn-sm" type="button" onclick="window.print()">${k.print}</button></span></div>
 <main id="main" class="cv">
@@ -378,7 +407,7 @@ for (const lang of ['en', 'he']) {
 
 // assets
 mkdirSync(join(DIST, 'assets'), { recursive: true });
-for (const f of readdirSync(join(ROOT, 'assets'))) copyFileSync(join(ROOT, 'assets', f), join(DIST, 'assets', f));
+cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
 if (existsSync(SHOTS)) for (const id of readdirSync(SHOTS)) {
   const d = join(SHOTS, id); mkdirSync(join(DIST, 'shots', id), { recursive: true });
   for (const f of readdirSync(d)) if (/\.(png|jpe?g|webp)$/i.test(f)) copyFileSync(join(d, f), join(DIST, 'shots', id, f));
@@ -386,7 +415,13 @@ if (existsSync(SHOTS)) for (const id of readdirSync(SHOTS)) {
 write('.nojekyll', '');
 write('CNAME', `${new URL(site.baseUrl).host}\n`); // custom domain (also set in the repo's Pages settings)
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}sitemap.xml\n`);
-const urls = ['en', 'he'].flatMap((l) => [homePath(l), cvPath(l), ...projects.map((p) => projPath(l, p.id))]);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.baseUrl}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found</title><link rel="stylesheet" href="${site.baseUrl}assets/style.css?v=${V.css}"></head><body><main class="wrap section"><h1>Page not found</h1><p><a class="btn btn-light" href="${site.baseUrl}">Home</a></p></main></body></html>`);
-console.log(`Built ${urls.length} pages into ${DIST}`);
+const today = new Date().toISOString().slice(0, 10);
+const pairs = [[homePath('en'), homePath('he')], [cvPath('en'), cvPath('he')], ...projects.map((p) => [projPath('en', p.id), projPath('he', p.id)])];
+const sm = pairs.flatMap(([en, he]) => [en, he].map((u) => `  <url><loc>${site.baseUrl}${u}</loc><lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="${site.baseUrl}${en}"/>
+    <xhtml:link rel="alternate" hreflang="he" href="${site.baseUrl}${he}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${site.baseUrl}${en}"/>
+  </url>`));
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm.join('\n')}\n</urlset>\n`);
+write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Not found | ${site.name.en}</title><link rel="stylesheet" href="${site.baseUrl}assets/style.css?v=${V.css}"></head><body><main class="wrap section"><h1>Page not found</h1><p><a class="btn btn-light" href="${site.baseUrl}">Home</a></p></main></body></html>`);
+console.log(`Built ${sm.length} pages into ${DIST}`);
